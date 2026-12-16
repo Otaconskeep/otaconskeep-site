@@ -158,6 +158,110 @@ def write_noop_record(cfg, report: dict) -> Path:
     return path
 
 
+
+
+
+_TOPIC_RE = re.compile(
+    r"\b(self-?host|homelab|ollama|local\s*llm|open-?source\s*ai|kubernetes|docker|podman|"
+    r"proxmox|truenas|wireguard|tailscale|systemd|immich|jellyfin|plex|cve|security|"
+    r"llama\.cpp|open\s*webui|home\s*assistant|n8n|arr|sonarr|radarr)\b",
+    re.I,
+)
+
+def qualify_candidate(item: dict) -> tuple[bool, str]:
+    """Require primary source URL, publication date, and practical relevance."""
+    title = str(item.get("title") or "")
+    url = str(item.get("url") or "")
+    published = str(item.get("published") or "")
+    summary = str(item.get("summary") or "")
+    if not url.startswith("https://"):
+        return False, "missing_primary_https_url"
+    if not published:
+        return False, "missing_publication_date"
+    blob = f"{title}\n{summary}"
+    if not _TOPIC_RE.search(blob):
+        return False, "not_ai_selfhost_or_homelab"
+    if not item.get("practical_relevance"):
+        return False, "missing_practical_relevance"
+    if not item.get("significant"):
+        return False, "not_marked_significant"
+    sec = scan_text(blob, path="news_candidate")
+    if sec:
+        return False, "security_gate:" + ",".join(sec)
+    return True, "ok"
+
+
+def evaluate_candidates(cfg, logger: JsonLogger, *, injected: list[dict] | None = None) -> dict:
+    """Compatibility wrapper for CI unit tests + legacy callers.
+
+    Production path uses gap analysis in main(); this keeps News Lab fail-closed
+    behavior for tests (empty feeds => No qualifying news).
+    """
+    rejects = load_rejects(cfg)
+    candidates = []
+    if injected is not None:
+        for item in injected:
+            fp = str(item.get("fingerprint") or f"inject:{item.get('url')}")
+            if fp in rejects:
+                candidates.append({"url": item.get("url"), "status": "rejected", "reason": "duplicate"})
+                continue
+            ok, reason = qualify_candidate(item)
+            if ok:
+                return {
+                    "ok": True,
+                    "bonus_lesson": {
+                        "area": "news-lab",
+                        "title": item.get("title"),
+                        "url": item.get("url"),
+                        "published": item.get("published"),
+                        "practical_relevance": item.get("practical_relevance"),
+                    },
+                    "message": "Qualifying news candidate (News Lab only; core numbering untouched).",
+                    "candidates": candidates + [{"url": item.get("url"), "status": "qualified"}],
+                    "core_class_ids_touched": [],
+                }
+            append_reject(cfg, fp, reason, str(item.get("title") or ""))
+            candidates.append({"url": item.get("url"), "status": "rejected", "reason": reason})
+    else:
+        import urllib.request
+
+        feeds = PRIMARY_FEEDS or []
+        # Support both legacy URL list and [{name,url}] feed objects
+        urls = []
+        for f in feeds:
+            if isinstance(f, str):
+                urls.append(f)
+            elif isinstance(f, dict) and f.get("url"):
+                urls.append(str(f["url"]))
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "otaconskeep-classroom-news/1.0"})
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    body = resp.read(8000).decode("utf-8", errors="replace")
+                fp = f"feed:{url}:{hash(body) & 0xffffffff}"
+                if fp in rejects:
+                    continue
+                append_reject(cfg, fp, "insufficient_primary_verification_for_auto_bonus", url)
+                candidates.append(
+                    {"url": url, "status": "rejected", "reason": "insufficient_primary_verification_for_auto_bonus"}
+                )
+            except Exception as e:
+                candidates.append({"url": url, "status": "rejected", "reason": f"fetch_failed:{type(e).__name__}"})
+
+    report = {
+        "ok": True,
+        "bonus_lesson": None,
+        "message": "No qualifying breakthrough.",
+        "candidates": candidates,
+        "core_class_ids_touched": [],
+    }
+    try:
+        logger.event("news_noop", candidates=len(candidates))
+    except Exception:
+        pass
+    return report
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
