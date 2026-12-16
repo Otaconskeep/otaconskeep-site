@@ -22,6 +22,7 @@ from lib.publish_control import (
     next_expected_batches,
     resume_or_create_batch,
     save_slot_state,
+    weekly_new_class_budget,
 )
 from run_production_batch import activation_ok, run_production_batch
 
@@ -44,6 +45,16 @@ def main() -> int:
                 logger.event("complete", disposition="core_complete_noop")
                 return 0
             class_ids = [int(b["class_id"]) for b in pending]
+
+            # Weekly cadence: at most CLASSROOM_MAX_NEW_PER_WEEK substantial new classes
+            budget = weekly_new_class_budget(cfg)
+            if budget <= 0:
+                logger.event("blocked", disposition="weekly_new_class_cap", budget=budget)
+                print(json.dumps({"disposition": "weekly_new_class_cap", "budget": budget}, indent=2))
+                return 0
+            if len(class_ids) > budget:
+                class_ids = class_ids[:budget]
+                logger.event("batch_trimmed_weekly_cap", class_ids=class_ids, budget=budget)
             existing = discover_existing_classes(cfg.pack_dir)
             expected = next_expected_batches(max(existing) if existing else 0)
             logger.event("expected_batches", **expected)

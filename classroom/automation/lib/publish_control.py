@@ -243,6 +243,75 @@ def verify_live_deploy(
         return {"ok": False, "error": str(e)[:300]}
 
 
+
+def reconcile_stale_deploy_gate(
+    cfg: Config,
+    *,
+    last_batch_ids: list[int],
+    logger: JsonLogger | None = None,
+) -> bool:
+    """If prior batch is already live on public classroom, record verify and unblock.
+
+    Recovers the Oct-2026 deadlock where PRs merged but last_deploy_verified lagged.
+    """
+    import re
+
+    expect = max(last_batch_ids) if last_batch_ids else 0
+    if expect <= 0:
+        return False
+    urls = [
+        "https://otaconskeep.github.io/classroom/",
+        f"https://otaconskeep.github.io/classroom/classes/{expect}.html",
+    ]
+    evidence = verify_live_deploy(urls=urls, expect_class_min=expect, logger=logger)
+    if not evidence.get("ok"):
+        return False
+    record_deploy_verified(cfg, list(last_batch_ids), {**evidence, "reconciled": True, "at": utc_now()})
+    if logger:
+        logger.event("deploy_gate_reconciled", batch_ids=last_batch_ids)
+    return True
+
+
+def weekly_publish_state(cfg: Config) -> dict:
+    path = cfg.state_dir / "weekly_publish.json"
+    if path.is_file():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"week_start": None, "new_classes_published": 0, "updates_published": 0}
+
+
+def weekly_new_class_budget(cfg: Config, *, default_max: int = 3) -> int:
+    """Remaining new-class slots this ISO week (substantial classes only)."""
+    import datetime as _dt
+
+    max_n = int(os.environ.get("CLASSROOM_MAX_NEW_PER_WEEK", str(default_max)) or default_max)
+    st = weekly_publish_state(cfg)
+    today = _dt.date.today()
+    week_start = today - _dt.timedelta(days=today.weekday())
+    ws = week_start.isoformat()
+    if st.get("week_start") != ws:
+        st = {"week_start": ws, "new_classes_published": 0, "updates_published": 0, "updated_at": utc_now()}
+        atomic_write_json(cfg.state_dir / "weekly_publish.json", st)
+    used = int(st.get("new_classes_published") or 0)
+    return max(0, max_n - used)
+
+
+def record_weekly_new_classes(cfg: Config, n: int) -> None:
+    import datetime as _dt
+
+    st = weekly_publish_state(cfg)
+    today = _dt.date.today()
+    week_start = today - _dt.timedelta(days=today.weekday())
+    ws = week_start.isoformat()
+    if st.get("week_start") != ws:
+        st = {"week_start": ws, "new_classes_published": 0, "updates_published": 0}
+    st["new_classes_published"] = int(st.get("new_classes_published") or 0) + int(n)
+    st["updated_at"] = utc_now()
+    atomic_write_json(cfg.state_dir / "weekly_publish.json", st)
+
+
 def may_advance_numbering(cfg: Config, *, last_batch_ids: list[int], logger: JsonLogger | None = None) -> bool:
     """Numbering advances only after preceding deployment is verified."""
     gate = cfg.state_dir / "last_deploy_verified.json"
@@ -258,6 +327,9 @@ def may_advance_numbering(cfg: Config, *, last_batch_ids: list[int], logger: Jso
     if verified_ids != list(last_batch_ids):
         if logger:
             logger.event("advance_blocked", reason="batch_mismatch", verified=verified_ids, expected=last_batch_ids)
+        # Self-heal when public site already serves the prior batch
+        if reconcile_stale_deploy_gate(cfg, last_batch_ids=list(last_batch_ids), logger=logger):
+            return True
         return False
     if not data.get("ok"):
         return False
