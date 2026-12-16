@@ -634,3 +634,19 @@ Perform the real update. Inspect deployment.json to see the immutable repository
 ## Spiral hook
 
 Return to this class whenever a later service fails for identity, process, log, remote access, update, or routing reasons covered here.
+
+## Keep update — Immich 3.4.3 (2026-12-16)
+
+**Why this update:** Immich shipped a security/stability line culminating in **3.4.3**. Keep's Immich stack was moved onto the patched release tag; the running API reports `3.4.3`.
+
+**Lesson connection:** This is controlled update discipline in practice — pin or track a known-good tag, verify health after pull, and record the version you actually run (not "latest" folklore).
+
+**Operator checklist used on Keep:**
+1. Confirm current compose image channel / pin.
+2. Pull the patched release and recreate Immich services.
+3. Verify `GET /api/server/version` returns the expected major.minor.patch.
+4. Only then treat classroom/docs as current.
+
+**Do not:** chase RC/beta Immich tags into curriculum or production pins.
+
+
