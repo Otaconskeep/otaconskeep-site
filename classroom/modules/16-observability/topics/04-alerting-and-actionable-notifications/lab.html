@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-alerting-and-actionable-notifications: Lab · Classroom</title>
+<meta name="description" content="04-alerting-and-actionable-notifications: Lab">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/16-observability/topics/04-alerting-and-actionable-notifications/lab.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M16 LAB<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M16 LAB<small>lab</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-lab">Hands-on</span> 04-alerting-and-actionable-notifications: Lab</h1>
+ <p class="lede">Guided practice + break/fix + lab gate.</p>
+ <div class="cr-osbar" role="group" aria-label="Command host">
+ <span>Show commands for:</span>
+ <button type="button" class="win" data-os="win" aria-pressed="false">Windows</button>
+ <button type="button" class="lin" data-os="lin" aria-pressed="true">Linux / macOS</button>
+</div>
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Observability<br />
+<strong>Activity type:</strong> Lab (Practice)<br />
+<strong>Lab risk:</strong> low<br />
+<strong>Objective:</strong> Distinguish a raw metric, alert condition, alert instance, and notification.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Before you start</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Comfort using a Linux shell and Python 3.</li>
+<li>Basic understanding of metrics, thresholds, JSON, and service health.</li>
+<li>Permission to create files under /opt/lab-classroom/class90/.</li>
+<li>Completion of introductory monitoring and observability lessons is recommended.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A health check asks “are you really ready?” not just “did the process start?”</div>
+ 
+</div></div></div><div class="cr-box cr-box-lab" id="lab"><div class="cr-box-head"><span class="cr-chip cr-chip-lab">Hands-on</span><h3>Guided lab</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do these steps in order, one time, without skipping. Each step should leave proof you can show later.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> If a step fails, stop and use Break/fix instead of inventing a new path.</div>
+</div><div class="cr-lab-path"><h4>name</h4><p>Build and test a stateful local alert pipeline</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Build and test a stateful local alert pipeline</div>
+ 
+</div></div><div class="cr-lab-path"><h4>workspace</h4><p>/opt/lab-classroom/class90/</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: /opt/lab-classroom/class90/</div>
+ 
+</div></div><div class="cr-lab-path"><h4>constraints</h4><p>All lab-created or lab-modified files must remain under /opt/lab-classroom/class90/.<br />
+Do not replace the local outbox with a real messaging or paging destination during this exercise.<br />
+Use only nonnegative integer values for the simulated --now timestamp.<br />
+Run the scenarios in order unless state.json and outbox.jsonl have been reset.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: All lab-created or lab-modified files must remain under /opt/lab-classroom/class90/.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>steps</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (steps)</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>1</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 1</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the isolated workspace</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the isolated workspace</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>mkdir -p /opt/lab-classroom/class90</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: mkdir -p /opt/lab-classroom/class90</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>This directory is the only location mutated by the lab.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: This directory is the only location mutated by the lab.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>2</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 2</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the actionable alert configuration</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the actionable alert configuration</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class90/alert-config.json &lt;&lt;'EOF'<br />
+{<br />
+  "name": "HostCpuSustainedHigh",<br />
+  "metric": "cpu_percent",<br />
+  "threshold": 80,<br />
+  "for_seconds": 120,<br />
+  "repeat_seconds": 300,<br />
+  "severity": "warning",<br />
+  "owner": "homelab-operations",<br />
+  "service": "class90-demo-host",<br />
+  "environment": "training",<br />
+  "summary": "CPU utilization is sustained above the training threshold",<br />
+  "impact": "Sustained CPU contention may increase response latency and delay scheduled work.",<br />
+  "runbook": "/opt/lab-classroom/class90/runbook.txt"<br />
+}<br />
+EOF</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class90/alert-config.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;name&quot;: &quot;HostCpuSustainedHigh&quot;,
+  &quot;metric&quot;: &quot;cpu_percent&quot;,
+  &quot;threshold&quot;: 80,
+  &quot;for_seconds&quot;:…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The configuration separates detection timing from notification context and includes fields needed by a responder.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The configuration separates detection timing from notification context and includes fields needed by a responder.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>3</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 3</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the runbook</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the runbook</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><div class="cr-prose-block"><p>cat &gt; /opt/lab-classroom/class90/runbook.txt &lt;&lt;'EOF'<br />
+Alert: HostCpuSustainedHigh<br />
+Owner: homelab-operations</p></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class90/runbook.txt &lt;&lt;&#x27;EOF&#x27;
+Alert: HostCpuSustainedHigh
+Owner: homelab-operations</div>
+ 
+</div><div class="cr-step-list"><div class="cr-step" data-step="1">
+ <div class="cr-step-num">1</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>Confirm that the observed CPU value and affected service match the notification.</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (Confirm that the observed CPU value and affected service match the notification.)</div>
+ 
+</div>
+ </div>
+</div><div class="cr-step" data-step="2">
+ <div class="cr-step-num">2</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>Compare the current observation with recent values to distinguish a spike from sustained load.</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (Compare the current observation with recent values to distinguish a spike from sustained load.)</div>
+ 
+</div>
+ </div>
+</div><div class="cr-step" data-step="3">
+ <div class="cr-step-num">3</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>Identify expected scheduled work before stopping or restarting any process.</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (Identify expected scheduled work before stopping or restarting any process.)</div>
+ 
+</div>
+ </div>
+</div><div class="cr-step" data-step="4">
+ <div class="cr-step-num">4</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>If service latency is affected, reduce optional workload or move it to a maintenance window.</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (If service latency is affected, reduce optional workload or move it to a maintenance window.)</div>
+ 
+</div>
+ </div>
+</div><div class="cr-step" data-step="5">
+ <div class="cr-step-num">5</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>Escalate when the cause is unknown, the service is unavailable, or mitigation would risk data loss.</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (Escalate when the cause is unknown, the service is unavailable, or mitigation would risk data loss.)</div>
+ 
+</div>
+ </div>
+</div><div class="cr-step" data-step="6">
+ <div class="cr-step-num">6</div>
+ <div class="cr-step-body">
+  <div class="cr-step-text"><p>Verify recovery by confirming the metric is below the threshold and the alert has resolved.<br />
+EOF</p></div>
+  <div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (Verify recovery by confirming the metric is below the threshold and the alert has resolved. EOF)</div>
+ 
+</div>
+ </div>
+</div></div></div><div class="cr-lab-path"><h4>explanation</h4><p>A runbook must offer concrete checks and boundaries rather than merely restating the alert.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: A runbook must offer concrete checks and boundaries rather than merely restating the alert.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>4</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 4</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create an initial high metric sample</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create an initial high metric sample</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class90/metrics.json &lt;&lt;'EOF'<br />
+{<br />
+  "cpu_percent": 95<br />
+}<br />
+EOF</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class90/metrics.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;cpu_percent&quot;: 95
+}
+EOF</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The high value will first create a pending alert rather than immediately creating a firing notification.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The high value will first create a pending alert rather than immediately creating a firing notification.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>5</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 5</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the deterministic evaluator</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the deterministic evaluator</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class90/evaluate.py &lt;&lt;'PY'<br />
+import argparse<br />
+import json<br />
+from pathlib import Path</p>
+<p>BASE = Path('/opt/lab-classroom/class90')<br />
+CONFIG_PATH = BASE / 'alert-config.json'<br />
+METRICS_PATH = BASE / 'metrics.json'<br />
+STATE_PATH = BASE / 'state.json'<br />
+OUTBOX_PATH = BASE / 'outbox.jsonl'</p>
+<p>parser = argparse.ArgumentParser()<br />
+parser.add_argument('--now', required=True, type=int)<br />
+args = parser.parse_args()<br />
+if args.now &lt; 0:<br />
+    raise SystemExit('--now must be a nonnegative integer')</p>
+<p>config = json.loads(CONFIG_PATH.read_text())<br />
+metrics = json.loads(METRICS_PATH.read_text())<br />
+metric_name = config['metric']<br />
+value = float(metrics[metric_name])<br />
+threshold = float(config['threshold'])</p>
+<p>if STATE_PATH.exists():<br />
+    state = json.loads(STATE_PATH.read_text())<br />
+else:<br />
+    state = {'status': 'inactive', 'since': None, 'last_sent': None}</p>
+<p>old_status = state['status']<br />
+breached = value &gt; threshold</p>
+<p>if breached:<br />
+    if old_status == 'inactive':<br />
+        state['status'] = 'pending'<br />
+        state['since'] = args.now<br />
+    elif old_status == 'pending':<br />
+        if args.now - int(state['since']) &gt;= int(config['for_seconds']):<br />
+            state['status'] = 'firing'<br />
+    elif old_status == 'firing':<br />
+        state['status'] = 'firing'<br />
+else:<br />
+    state['status'] = 'inactive'<br />
+    state['since'] = None</p>
+<p>notification_type = None<br />
+if state['status'] == 'firing' and old_status != 'firing':<br />
+    notification_type = 'firing'<br />
+elif state['status'] == 'firing' and state['last_sent'] is not None:<br />
+    if args.now - int(state['last_sent']) &gt;= int(config['repeat_seconds']):<br />
+        notification_type = 'repeat'<br />
+elif old_status == 'firing' and state['status'] == 'inactive':<br />
+    notification_type = 'resolved'</p>
+<p>if notification_type is not None:<br />
+    notification = {<br />
+        'type': notification_type,<br />
+        'alert': config['name'],<br />
+        'status': state['status'],<br />
+        'severity': config['severity'],<br />
+        'owner': config['owner'],<br />
+        'service': config['service'],<br />
+        'environment': config['environment'],<br />
+        'summary': config['summary'],<br />
+        'impact': config['impact'],<br />
+        'metric': metric_name,<br />
+        'observed': value,<br />
+        'threshold': threshold,<br />
+        'runbook': config['runbook'],<br />
+        'event_time': args.now<br />
+    }<br />
+    with OUTBOX_PATH.open('a') as outbox:<br />
+        outbox.write(json.dumps(notification, sort_keys=True) + '\n')<br />
+    if notification_type in ('firing', 'repeat'):<br />
+        state['last_sent'] = args.now<br />
+    else:<br />
+        state['last_sent'] = None</p>
+<p>STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True) + '\n')<br />
+print(json.dumps({'now': args.now, 'observed': value, 'previous': old_status, 'current': state['status'], 'notification': notification_type}, sort_keys=True))<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class90/evaluate.py &lt;&lt;&#x27;PY&#x27;
+import argparse
+import json
+from pathlib import Path
+
+BASE = Path(&#x27;/opt/lab-classroom/class90&#x27;)
+CONFIG_PA…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The evaluator persists alert state and emits notifications only on an eligible transition or repeat interval.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The evaluator persists alert state and emits notifications only on an eligible transition or repeat interval.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>6</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 6</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Start the breach and observe pending state</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Start the breach and observe pending state</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 /opt/lab-classroom/class90/evaluate.py --now 0<br />
+python3 /opt/lab-classroom/class90/evaluate.py --now 60</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 /opt/lab-classroom/class90/evaluate.py --now 0
+python3 /opt/lab-classroom/class90/evaluate.py --now 60</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>Both evaluations remain pending because the configured 120-second hold duration has not elapsed.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Both evaluations remain pending because the configured 120-second hold duration has not elapsed.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>7</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 7</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Cross the hold duration</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Cross the hold duration</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 /opt/lab-classroom/class90/evaluate.py --now 121</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 /opt/lab-classroom/class90/evaluate.py --now 121</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The condition has remained true for at least 120 simulated seconds, so the alert becomes firing and one notification is written.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The condition has remained true for at least 120 simulated seconds, so the alert becomes firing and one notification is written.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>8</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 8</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Verify deduplication before the repeat interval</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Verify deduplication before the repeat interval</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 /opt/lab-classroom/class90/evaluate.py --now 200</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 /opt/lab-classroom/class90/evaluate.py --now 200</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The alert remains firing, but no additional notification is eligible because only 79 seconds have elapsed since the firing notification.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The alert remains firing, but no additional notification is eligible because only 79 seconds have elapsed since the firing notification.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>9</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 9</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Trigger a controlled reminder</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Trigger a controlled reminder</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 /opt/lab-classroom/class90/evaluate.py --now 422</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 /opt/lab-classroom/class90/evaluate.py --now 422</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>At least 300 seconds have elapsed since the firing notification, so one repeat notification is appended.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: At least 300 seconds have elapsed since the firing notification, so one repeat notification is appended.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>10</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 10</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Simulate recovery</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Simulate recovery</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class90/metrics.json &lt;&lt;'EOF'<br />
+{<br />
+  "cpu_percent": 30<br />
+}<br />
+EOF<br />
+python3 /opt/lab-classroom/class90/evaluate.py --now 430</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class90/metrics.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;cpu_percent&quot;: 30
+}
+EOF
+python3 /opt/lab-classroom/class90/evaluate.py --now 430</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The condition becomes false, the alert returns to inactive, and a resolved notification is appended.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The condition becomes false, the alert returns to inactive, and a resolved notification is appended.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>11</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 11</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Inspect final state and notifications</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Inspect final state and notifications</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 - &lt;&lt;'PY'<br />
+import json<br />
+from pathlib import Path<br />
+base = Path('/opt/lab-classroom/class90')<br />
+state = json.loads((base / 'state.json').read_text())<br />
+messages = [json.loads(line) for line in (base / 'outbox.jsonl').read_text().splitlines() if line.strip()]<br />
+print('state:', json.dumps(state, sort_keys=True))<br />
+print('notification_count:', len(messages))<br />
+print('types:', [message['type'] for message in messages])<br />
+print('owners:', [message['owner'] for message in messages])<br />
+print('runbooks:', [message['runbook'] for message in messages])<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 - &lt;&lt;&#x27;PY&#x27;
+import json
+from pathlib import Path
+base = Path(&#x27;/opt/lab-classroom/class90&#x27;)
+state = json.loads((base / &#x27;state.json&#x27;).read_text())
+message…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The final inspection checks lifecycle, count, ownership, and runbook context without requiring additional software.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Expected results</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>The evaluation at simulated time 0 transitions the alert from inactive to pending and emits no notification.</li>
+<li>The evaluation at simulated time 60 leaves the alert pending and emits no notification.</li>
+<li>The evaluation at simulated time 121 transitions the alert from pending to firing and emits one firing notification.</li>
+<li>The evaluation at simulated time 200 leaves the alert firing and emits no notification because the repeat interval has not elapsed.</li>
+<li>The evaluation at simulated time 422 emits one repeat notification.</li>
+<li>The low observation evaluated at simulated time 430 transitions the alert to inactive and emits one resolved notification.</li>
+<li>The local outbox contains exactly three records in the order firing, repeat, resolved.</li>
+<li>Each notification contains owner, service, severity, impact, observed value, threshold, and runbook fields.</li>
+<li>The final state is inactive with a null breach start time and a null last-sent time.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - The evaluation at simulated time 0 transitions the alert from inactive to pending and emits no notification.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Verification</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>[ ] Run: python3 -m json.tool /opt/lab-classroom/class90/alert-config.json</li>
+<li>[ ] Run: python3 -m json.tool /opt/lab-classroom/class90/metrics.json</li>
+<li>[ ] Run: python3 -m json.tool /opt/lab-classroom/class90/state.json</li>
+<li>[ ] Run: python3 -c "import json,pathlib; p=pathlib.Path('/opt/lab-classroom/class90/outbox.jsonl'); rows=[json.loads(x) for x in p.read_text().splitlines() if x.strip()]; assert [x['type'] for x in rows]==['firing','repeat','resolved']; print('notification lifecycle verified')"</li>
+<li>[ ] Run: python3 -c "import json,pathlib; s=json.loads(pathlib.Path('/opt/lab-classroom/class90/state.json').read_text()); assert s=={'last_sent':None,'since':None,'status':'inactive'}; print('final state verified')"</li>
+<li>[ ] Run: python3 -c "import json,pathlib; rows=[json.loads(x) for x in pathlib.Path('/opt/lab-classroom/class90/outbox.jsonl').read_text().splitlines()]; required={'owner','service','severity','impact','observed','threshold','runbook'}; assert all(required &lt;= set(x) for x in rows); print('actionability fields verified')"</li>
+<li>[ ] Confirm that every path created by the exercise is beneath /opt/lab-classroom/class90/.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - [ ] Run: python3 -m json.tool /opt/lab-classroom/class90/alert-config.json
+- [ ] Run: python3 -m json.tool /opt/lab-classroom/class90/metrics.json
+- [ ] Ru…</div>
+ 
+</div></div></div><div class="cr-box cr-box-break"><div class="cr-box-head"><span class="cr-chip cr-chip-break">Break / fix</span><h3>Break/fix</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Change only one thing at a time so you know what caused the failure.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The first evaluation immediately produces a firing notification.</td>
+<td>A state file from an earlier run already records a pending breach with an old simulated start time.</td>
+<td>Reset state.json and outbox.jsonl using the reset procedure, restore the high metric sample, and rerun the timestamps in order.</td>
+</tr>
+<tr>
+<td>The evaluation at time 121 remains pending.</td>
+<td>The initial pending state was created with a timestamp later than 1, or the configured hold duration is greater than 120 seconds.</td>
+<td>Inspect state.json and alert-config.json. Confirm that since is 0 and for_seconds is 120 before repeating the evaluation.</td>
+</tr>
+<tr>
+<td>Every firing evaluation produces another message.</td>
+<td>Persistent state is being removed between evaluations or last_sent is not being saved.</td>
+<td>Confirm that state.json remains present, is writable, and contains last_sent after the firing transition.</td>
+</tr>
+<tr>
+<td>No repeat notification appears at time 422.</td>
+<td>The initial firing notification occurred later than time 122, the repeat interval was changed, or the scenarios were run out of order.</td>
+<td>Inspect the event_time of the firing record and repeat_seconds in the configuration. The elapsed simulated time must be at least the configured repeat interval.</td>
+</tr>
+<tr>
+<td>A resolved notification is not generated.</td>
+<td>The prior state was not firing, or metrics.json still contains a value above the threshold.</td>
+<td>Verify that state.json says firing before recovery and that cpu_percent is at or below 80 before evaluating time 430.</td>
+</tr>
+<tr>
+<td>The evaluator reports a missing file or JSON parsing error.</td>
+<td>A required file was not created, was written to a different path, or contains invalid JSON.</td>
+<td>Recreate the affected file from the lab step and validate JSON files with the Python json.tool module.</td>
+</tr>
+<tr>
+<td>The outbox contains more than three records.</td>
+<td>The scenario was executed multiple times without clearing the previous outbox.</td>
+<td>Perform the documented reset, then execute the timestamp sequence exactly once.</td>
+</tr>
+<tr>
+<td>Python reports a permission error.</td>
+<td>The current account cannot write to the classroom directory or files were created by another account.</td>
+<td>Use the classroom account or have the lab administrator restore appropriate ownership for /opt/lab-classroom/class90/ without changing unrelated paths.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Security</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>principles</h4><p>Notification destinations are security boundaries because messages may expose hostnames, internal paths, customer identifiers, or incident details.<br />
+Provider credentials should be stored in a dedicated secret mechanism and never embedded in alert rules, scripts, repositories, or notification bodies.<br />
+Notification senders should receive only the permissions needed to publish to approved destinations.<br />
+Runbook links must be accessible to intended responders but should not expose privileged procedures publicly.<br />
+Alert labels and annotations derived from untrusted input must be validated to prevent misleading messages or unsafe rendering.<br />
+Production alert configuration should be reviewed because a malicious or accidental route change can suppress pages or redirect sensitive operational data.<br />
+Logs should record routing and delivery outcomes without recording secret tokens.<br />
+Testing must use a nonproduction receiver or local sink unless an approved notification test is scheduled.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Notification destinations are security boundaries because messages may expose hostnames, internal paths, customer identifiers, or incident details.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>lab_controls</h4><p>No external endpoint or credential is used.<br />
+All notifications are written to a local JSON Lines file.<br />
+All mutable artifacts are confined to /opt/lab-classroom/class90/.<br />
+Deterministic timestamps avoid waiting and make duplicate behavior reproducible.<br />
+The example runbook avoids destructive remediation instructions.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: No external endpoint or credential is used.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Rollback</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>scope</h4><p>The lab creates only the class90 workspace and does not install software, modify a service, or contact an external receiver.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The lab creates only the class90 workspace and does not install software, modify a service, or contact an external receiver.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>reset_command</h4><p>python3 - &lt;&lt;'PY'<br />
+from pathlib import Path<br />
+base = Path('/opt/lab-classroom/class90')<br />
+for name in ('state.json', 'outbox.jsonl'):<br />
+    path = base / name<br />
+    if path.exists():<br />
+        path.unlink()<br />
+(base / 'metrics.json').write_text('{\n  "cpu_percent": 95\n}\n')<br />
+print('lab state reset')<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+base = Path(&#x27;/opt/lab-classroom/class90&#x27;)
+for name in (&#x27;state.json&#x27;, &#x27;outbox.jsonl&#x27;):
+    path = base / name
+    if…</div>
+ 
+</div></div><div class="cr-prose-block"><h4>full_removal_command</h4><p>python3 -c "import shutil; shutil.rmtree('/opt/lab-classroom/class90')"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -c &quot;import shutil; shutil.rmtree(&#x27;/opt/lab-classroom/class90&#x27;)&quot;</div>
+ 
+</div></div><div class="cr-prose-block"><h4>post_rollback_check</h4><p>Confirm that /opt/lab-classroom/class90/ is absent after full removal, or confirm that state.json and outbox.jsonl are absent after a reset.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Confirm that /opt/lab-classroom/class90/ is absent after full removal, or confirm that state.json and outbox.jsonl are absent after a reset.</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="lesson.html">← Lesson</a><a href="homework.html">Homework →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>

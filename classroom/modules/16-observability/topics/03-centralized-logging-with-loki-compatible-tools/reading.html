@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03-centralized-logging-with-loki-compatible-tools: Reading · Classroom</title>
+<meta name="description" content="03-centralized-logging-with-loki-compatible-tools: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/16-observability/topics/03-centralized-logging-with-loki-compatible-tools/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M16 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M16 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 03-centralized-logging-with-loki-compatible-tools: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Observability<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Explain why centralized logging separates collection, storage, labels, and querying.</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>centralized logging</td>
+<td>A design in which logs from multiple sources are transported to a shared service for storage, search, correlation, and retention.</td>
+</tr>
+<tr>
+<td>log stream</td>
+<td>A sequence of log entries that shares one exact set of Loki labels.</td>
+</tr>
+<tr>
+<td>label</td>
+<td>An indexed key-value pair used to select streams, such as lab="class89" or service="auth".</td>
+</tr>
+<tr>
+<td>LogQL</td>
+<td>Loki's query language for selecting streams, filtering log lines, parsing content, and deriving metrics from logs.</td>
+</tr>
+<tr>
+<td>line filter</td>
+<td>A LogQL operation such as</td>
+</tr>
+<tr>
+<td>range vector</td>
+<td>The set of log entries from a selected stream within a duration such as [2h], commonly consumed by functions such as count_over_time.</td>
+</tr>
+<tr>
+<td>count_over_time</td>
+<td>A LogQL range function that counts matching log entries in each selected stream over a stated lookback duration.</td>
+</tr>
+<tr>
+<td>query_range</td>
+<td>The Loki endpoint for evaluating a LogQL expression across an explicit interval, usually with start, end, and step parameters.</td>
+</tr>
+<tr>
+<td>ring</td>
+<td>Loki's mechanism for tracking component membership and ownership of data; this lab uses one loopback instance and an in-memory key-value store.</td>
+</tr>
+<tr>
+<td>cardinality</td>
+<td>The number of distinct label sets. Unbounded values such as request IDs should usually remain in log content rather than becoming labels.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>Centralized logging gives operators one place to search events produced by many applications and hosts. A typical deployment has collectors or agents reading local sources, adding stable metadata, and forwarding batches to a Loki-compatible endpoint. Loki organizes entries into streams. Every unique label set creates a separate stream, so labels should describe bounded operational dimensions such as service, environment, host, or lab. Values that grow without limit, including request IDs, session IDs, timestamps, and user-generated strings, belong in the log line rather than in labels. This distinction controls index cardinality and operational cost.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Logs are the app’s diary. Read the newest lines when something breaks.</div>
+ 
+</div></div><div class="cr-prose-block"><p>A Loki query starts with a stream selector such as {lab="class89"}. A line filter can narrow the selected entries: {lab="class89"} |= "login" returns lines containing login. An HTTP 200 response does not prove that a useful match was found; an empty result is also a successful query. Verification must therefore parse the JSON and assert that expected content such as class89, login, or req-004 is present.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: A Loki query starts with a stream selector such as {lab=&quot;class89&quot;}.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Time is equally important. Loki 3.x query_range requests use a default interval when start and end are omitted, and that default can exclude events created earlier in a long lesson. This lab records RFC3339 bounds and sends them explicitly with every query_range call. RFC3339 values are readable, preserve UTC through the Z suffix, and are accepted by the Loki API. Production tools may instead use Unix timestamps with nanosecond precision.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Time is equally important.</div>
+ 
+</div></div><div class="cr-prose-block"><p>LogQL also turns logs into metrics. The expression count_over_time({lab="class89"}[2h]) counts entries per selected stream in the two hours preceding each evaluation point. Wrapping it with sum combines the per-stream counts: sum(count_over_time({lab="class89"}[2h])). The [2h] selector is a lookback window inside the LogQL expression; the query_range start and end separately control which evaluation points Loki returns. Both concepts matter.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: LogQL also turns logs into metrics.</div>
+ 
+</div></div><div class="cr-prose-block"><p>This class uses a single Loki process, filesystem-backed TSDB storage, an in-memory ring, and loopback networking. Setting server.http_listen_address to 127.0.0.1 prevents remote access, while common.instance_addr: 127.0.0.1 prevents Loki from advertising an unintended non-loopback address to its own ring. Analytics reporting is disabled so the lab does not send usage reports. This is an instructional topology, not a high-availability or production architecture.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>components</h3>
+<h3>name</h3>
+<p>Synthetic producers</p>
+<h3>role</h3>
+<p>Create JSON log entries representing auth and API services.</p>
+<h3>name</h3>
+<p>Loki HTTP push endpoint</p>
+<h3>role</h3>
+<p>Accept streams at 127.0.0.1:3100/loki/api/v1/push.</p>
+<h3>name</h3>
+<p>Single-node Loki</p>
+<h3>role</h3>
+<p>Index labels, store chunks and TSDB data beneath the class directory, and evaluate LogQL.</p>
+<h3>name</h3>
+<p>curl and jq client</p>
+<h3>role</h3>
+<p>Issue bounded API queries and assert meaningful JSON response content.</p>
+<h3>flow</h3>
+<p>Synthetic producers -&gt; loopback HTTP push API -&gt; Loki TSDB/filesystem storage -&gt; bounded LogQL queries -&gt; jq assertions</p>
+<h3>network_scope</h3>
+<p>127.0.0.1:3100 only</p>
+<h3>storage_scope</h3>
+<p>/opt/lab-classroom/class89/loki/</p>
+<h3>production_limitations</h3>
+<p>Single process and single replica<br />
+In-memory ring<br />
+Local filesystem object storage<br />
+No authentication or TLS<br />
+No durable collector queue<br />
+No high availability</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Loki documentation: https://grafana.com/docs/loki/latest/</li>
+<li>Loki HTTP API reference: https://grafana.com/docs/loki/latest/reference/loki-http-api/</li>
+<li>LogQL query documentation: https://grafana.com/docs/loki/latest/query/</li>
+<li>Loki storage documentation: https://grafana.com/docs/loki/latest/operations/storage/</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Loki documentation: https://grafana.com/docs/loki/latest/
+- Loki HTTP API reference: https://grafana.com/docs/loki/latest/reference/loki-http-api/
+- LogQL …</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Grafana Loki documentation: https://grafana.com/docs/loki/latest/</li>
+<li>Loki HTTP API: https://grafana.com/docs/loki/latest/reference/loki-http-api/</li>
+<li>LogQL reference: https://grafana.com/docs/loki/latest/query/</li>
+<li>Loki configuration reference: https://grafana.com/docs/loki/latest/configure/</li>
+<li>Loki storage: https://grafana.com/docs/loki/latest/operations/storage/</li>
+<li>Loki labels and structured metadata guidance: https://grafana.com/docs/loki/latest/get-started/labels/</li>
+<li>RFC 3339: https://www.rfc-editor.org/rfc/rfc3339</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Grafana Loki documentation: https://grafana.com/docs/loki/latest/
+- Loki HTTP API: https://grafana.com/docs/loki/latest/reference/loki-http-api/
+- LogQL re…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/16-observability/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
