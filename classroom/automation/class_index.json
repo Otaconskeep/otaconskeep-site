@@ -209,7 +209,25 @@
     },
     "87": {
       "redirect": "16-observability/topics/01-metrics-collection-with-prometheus-compatible-to/lesson.html"
+    },
+    "88": {
+      "redirect": "16-observability/topics/02-grafana-dashboards/lesson.html"
+    },
+    "89": {
+      "redirect": "16-observability/topics/03-centralized-logging-with-loki-compatible-tools/lesson.html"
+    },
+    "90": {
+      "redirect": "16-observability/topics/04-alerting-and-actionable-notifications/lesson.html"
+    },
+    "91": {
+      "redirect": "16-observability/topics/05-capacity-planning/lesson.html"
+    },
+    "92": {
+      "redirect": "17-local-ai/topics/01-gpu-and-vram-fundamentals-for-local/lesson.html"
+    },
+    "93": {
+      "redirect": "17-local-ai/topics/02-nvidia-container-toolkit-and-gpu-containers/lesson.html"
     }
   },
-  "updated_at": "2026-12-17T09:26:35Z"
+  "updated_at": "2026-12-17T11:24:36Z"
 }

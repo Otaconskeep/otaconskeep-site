@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-alerting-and-actionable-notifications: Reading · Classroom</title>
+<meta name="description" content="04-alerting-and-actionable-notifications: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/16-observability/topics/04-alerting-and-actionable-notifications/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M16 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M16 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 04-alerting-and-actionable-notifications: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Observability<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Distinguish a raw metric, alert condition, alert instance, and notification.</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alert condition</td>
+<td>A Boolean test over observations, such as CPU utilization remaining above a defined threshold.</td>
+</tr>
+<tr>
+<td>Alert instance</td>
+<td>One evaluated occurrence of an alert rule for a particular label set, service, host, or other monitored entity.</td>
+</tr>
+<tr>
+<td>Pending</td>
+<td>The state entered after a condition first becomes true but before it has remained true for the configured hold duration.</td>
+</tr>
+<tr>
+<td>Firing</td>
+<td>The state reached when an alert condition has remained true long enough to require a notification or operational response.</td>
+</tr>
+<tr>
+<td>Resolved</td>
+<td>A transition indicating that a previously firing condition is no longer true.</td>
+</tr>
+<tr>
+<td>Deduplication</td>
+<td>Suppressing additional notifications for the same alert identity until a meaningful state change or repeat interval occurs.</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Combining related alerts into one notification so an operator receives incident context rather than many isolated messages.</td>
+</tr>
+<tr>
+<td>Inhibition</td>
+<td>Suppressing a lower-level alert when another active alert explains the same failure, such as suppressing application checks when the host is unavailable.</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Selecting a notification destination and policy based on labels such as team, service, environment, and severity.</td>
+</tr>
+<tr>
+<td>Runbook</td>
+<td>A maintained operational procedure that helps a responder investigate, mitigate, escalate, and verify an alert.</td>
+</tr>
+<tr>
+<td>Repeat interval</td>
+<td>The minimum time between reminder notifications while the same alert remains firing.</td>
+</tr>
+<tr>
+<td>Alert fatigue</td>
+<td>Reduced operator attention caused by excessive, redundant, low-value, or unactionable notifications.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>Monitoring collects evidence; alerting decides when that evidence requires human or automated attention. A metric crossing a threshold is not automatically a useful page. An actionable alert identifies what is wrong, which service or resource is affected, why the condition matters, who owns the response, how urgent it is, and where the responder can find the next diagnostic steps. It should also expose the observed value and threshold so that the recipient can quickly validate the claim.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Monitoring collects evidence; alerting decides when that evidence requires human or automated attention.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Alert evaluation should be stateful. A condition normally begins as inactive. When the expression first becomes true, it enters a pending state. It becomes firing only if the condition remains true for the configured hold duration. This duration filters transient spikes, but it must not be used to conceal a poorly chosen signal. When the condition becomes false after firing, the alert resolves. A resolved notification is operationally important because it closes the feedback loop and tells responders whether mitigation or natural recovery restored the service.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Alert evaluation should be stateful.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Notification policy is separate from detection. Detection asks whether a condition exists. Notification policy decides when, where, and how often to tell someone. Deduplication prevents every evaluation from creating another message. A repeat interval can remind responders about a long-running incident without producing a message on every evaluation. Grouping combines related symptoms, while inhibition suppresses secondary alerts when a broader failure already explains them. Routing uses stable labels such as owner, service, environment, and severity. Avoid routing on rapidly changing values because doing so fragments one incident into many identities.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Notification policy is separate from detection.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Severity must describe response expectations rather than emotional wording. A page-level alert should correspond to a condition that requires prompt action and has an available response. Ticket-level or informational alerts may be appropriate for capacity planning, maintenance, or nonurgent degradation. If nobody can take a useful action, the condition may belong on a dashboard or in a report instead of in an interrupting notification channel.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Severity must describe response expectations rather than emotional wording.</div>
+ 
+</div></div><div class="cr-prose-block"><p>This lab implements a deterministic alert state machine. Simulated timestamps let the student verify hold and repeat intervals immediately. Notifications are written to a local JSON Lines outbox rather than sent to a real chat, mail, or paging provider. This isolates the lesson from credentials and prevents accidental external messages. The important result is not the transport mechanism; it is the verified lifecycle: inactive to pending, pending to firing, controlled repetition, and firing to resolved.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: This lab implements a deterministic alert state machine.</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>overview</h3>
+<p>A local metric sample is evaluated against a JSON rule. Persistent state records the current lifecycle phase, the time the breach began, and the most recent firing notification. Eligible notifications are appended to a local outbox.</p>
+<h3>components</h3>
+<h3>name</h3>
+<p>metrics.json</p>
+<h3>role</h3>
+<p>Provides the simulated observed CPU utilization.</p>
+<h3>name</h3>
+<p>alert-config.json</p>
+<h3>role</h3>
+<p>Defines the threshold, hold duration, repeat interval, labels, ownership, impact, and runbook.</p>
+<h3>name</h3>
+<p>evaluate.py</p>
+<h3>role</h3>
+<p>Evaluates the condition and performs deterministic alert state transitions.</p>
+<h3>name</h3>
+<p>state.json</p>
+<h3>role</h3>
+<p>Persists the current alert status, breach start time, and most recent notification time.</p>
+<h3>name</h3>
+<p>outbox.jsonl</p>
+<h3>role</h3>
+<p>Stores locally generated firing, repeat, and resolved notifications.</p>
+<h3>name</h3>
+<p>runbook.txt</p>
+<h3>role</h3>
+<p>Documents investigation, mitigation, escalation, and recovery checks.</p>
+<h3>data_flow</h3>
+<p>The evaluator reads alert-config.json and metrics.json.<br />
+The evaluator loads state.json when prior state exists.<br />
+The observed value is compared with the configured threshold.<br />
+The state machine calculates inactive, pending, or firing status.<br />
+Eligible firing, repeat, or resolved events are appended to outbox.jsonl.<br />
+The updated state is written to state.json.</p>
+<h3>trust_boundaries</h3>
+<p>The lab does not contact an external notification provider.<br />
+All generated state and messages remain under /opt/lab-classroom/class90/.<br />
+The simulated timestamp is test input and must not be treated as authoritative production time.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Prometheus documentation: Alerting rules — https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/</li>
+<li>Prometheus Alertmanager documentation — https://prometheus.io/docs/alerting/latest/alertmanager/</li>
+<li>Google SRE Workbook: Alerting on SLOs — https://sre.google/workbook/alerting-on-slos/</li>
+<li>OpenTelemetry documentation: Signals — https://opentelemetry.io/docs/concepts/signals/</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Prometheus documentation: Alerting rules — https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+- Prometheus Alertmanager documentati…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Prometheus: Alerting rules — https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/</li>
+<li>Prometheus: Alertmanager overview — https://prometheus.io/docs/alerting/latest/alertmanager/</li>
+<li>Prometheus: Alertmanager configuration — https://prometheus.io/docs/alerting/latest/configuration/</li>
+<li>Google SRE Book: Monitoring Distributed Systems — https://sre.google/sre-book/monitoring-distributed-systems/</li>
+<li>Google SRE Workbook: Alerting on SLOs — https://sre.google/workbook/alerting-on-slos/</li>
+<li>OpenTelemetry: Signals — https://opentelemetry.io/docs/concepts/signals/</li>
+<li>RFC 8259: The JavaScript Object Notation Data Interchange Format — https://www.rfc-editor.org/rfc/rfc8259</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Prometheus: Alerting rules — https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+- Prometheus: Alertmanager overview — https://prome…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/16-observability/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
