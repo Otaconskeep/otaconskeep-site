@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-safe-container-update-automation: Reading · Classroom</title>
+<meta name="description" content="04-safe-container-update-automation: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/15-compose-ops/topics/04-safe-container-update-automation/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M15 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M15 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 04-safe-container-update-automation: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Compose Operations &amp; IaC<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Explain why an update plan must pin an immutable image digest instead of relying on a mutable tag.</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immutable digest</td>
+<td>A content-derived identifier such as sha256 followed by exactly 64 lowercase hexadecimal characters. Unlike a tag, it identifies one specific image manifest.</td>
+</tr>
+<tr>
+<td>Fail closed</td>
+<td>A policy behavior in which missing, malformed, stale, or contradictory evidence causes rejection rather than implicit approval.</td>
+</tr>
+<tr>
+<td>Scan evidence</td>
+<td>A structured record produced by a vulnerability scanner that identifies the scanner, scanned digest, generation time, and severity counts.</td>
+</tr>
+<tr>
+<td>Digest binding</td>
+<td>A check proving that supplied evidence describes the exact image digest proposed for deployment.</td>
+</tr>
+<tr>
+<td>Known-good checkpoint</td>
+<td>A captured pre-update state accompanied by metadata and hashes proving what was saved and that the saved copy still matches the source state.</td>
+</tr>
+<tr>
+<td>Canary</td>
+<td>A deliberately limited first deployment used to observe the candidate under health and compatibility checks before wider promotion.</td>
+</tr>
+<tr>
+<td>Observation window</td>
+<td>A measured period during which the canary must remain healthy before promotion is permitted.</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>The explicit stage that expands an observed, healthy canary release to additional instances.</td>
+</tr>
+<tr>
+<td>Automatic rollback</td>
+<td>Restoration initiated by automation after a failure occurs following the first state mutation.</td>
+</tr>
+<tr>
+<td>Operator rollback</td>
+<td>A deliberate restoration initiated by a human operator, normally after reviewing deployment and audit evidence.</td>
+</tr>
+<tr>
+<td>Audit event</td>
+<td>An append-only JSON record describing a planning, application, observation, promotion, rejection, or rollback action.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>Safe update automation is not merely a scheduler that periodically pulls newer images. A safe updater is a policy engine and state machine. It must distinguish planning from mutation, require trustworthy evidence, limit blast radius, observe the first changed instance, and retain enough history to explain every decision. Mutable tags such as latest are unsuitable as approval identities because a registry can move a tag after review. Approval should therefore name an immutable digest and all security evidence must be bound to that same digest.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Pause for a human yes/no before the automation changes anything important.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Fail-closed behavior is essential. A missing vulnerabilities object is not equivalent to zero findings. Missing critical or high keys are also not zero. The lab accepts only an evidence object containing a syntactically valid scanned digest, scanner identity, generation time, and explicit nonnegative integer counts for critical and high findings. The scanned digest must equal the proposed deployment digest. The digest parser requires the literal sha256 prefix and 64 lowercase hexadecimal characters, rejecting strings that merely have the correct length.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Fail-closed behavior is essential.</div>
+ 
+</div></div><div class="cr-prose-block"><p>A backup is meaningful only when it was actually captured and can be verified. A nonempty current state is not a backup. This lesson requires an explicit checkpoint operation that writes backup-state.json and checkpoint.json. The checkpoint records the source-state hash, the saved-backup hash, a timestamp, and a known-good declaration. Planning verifies that the current state and saved copy still match those hashes. If state changed after checkpointing, approval fails and a fresh checkpoint is required.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Pause for a human yes/no before the automation changes anything important.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Planning and applying are separate phases. Planning validates policy and writes an approved plan without changing state.json. Applying verifies that state still matches the plan baseline, deploys only the first API instance as a canary, measures an observation interval, performs health and compatibility gates, and then records a separate promotion event before updating the remaining API instance. The worker service is not part of the target and must remain pinned throughout the exercise.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A health check asks “are you really ready?” not just “did the process start?”</div>
+ 
+</div></div><div class="cr-prose-block"><p>Rollback triggers must correspond to real behavior. Evidence bound to another digest, malformed digests, and catalog-declared dependency or schema incompatibility are pre-mutation gates, so they reject planning without requiring rollback. Digest drift detected after canary mutation, runtime dependency failure, runtime schema failure, unhealthy canary status, and observation timeout occur after mutation and automatically restore the captured checkpoint. Operator rollback uses the same checkpoint restoration mechanism but records a distinct event. In a production system, equivalent checks would integrate registry verification, signed provenance, an external scanner, workload health telemetry, migration compatibility tests, deployment-controller status, and protected audit storage.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A health check asks “are you really ready?” not just “did the process start?”</div>
+ 
+</div></div><div class="cr-prose-block"><p>Audit history must survive repeated planning and application. Replacing a single audit document destroys the chain of events and makes incident review unreliable. The lab writes newline-delimited JSON events to audit.jsonl in append mode. Each event includes a UTC timestamp, event name, and relevant context. An explicit lab initialization resets the simulation, but ordinary plan, apply, and rollback operations append rather than overwrite history.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Audit history must survive repeated planning and application.</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>components</h3>
+<h3>name</h3>
+<p>Update controller simulator</p>
+<h3>role</h3>
+<p>Implements initialization, checkpoint capture, planning, canary application, promotion, automatic rollback, and operator rollback.</p>
+<h3>interface</h3>
+<p>Python command-line program at /opt/lab-classroom/class82/updater.py.</p>
+<h3>name</h3>
+<p>Desired-image catalog</p>
+<h3>role</h3>
+<p>Provides the proposed API digest, required scan evidence, compatibility declarations, health expectation, and canary timing policy.</p>
+<h3>interface</h3>
+<p>JSON file at /opt/lab-classroom/class82/catalog.json.</p>
+<h3>name</h3>
+<p>Running-state model</p>
+<h3>role</h3>
+<p>Represents two API instances and two worker instances with independently pinned image digests.</p>
+<h3>interface</h3>
+<p>JSON file at /opt/lab-classroom/class82/state.json.</p>
+<h3>name</h3>
+<p>Checkpoint store</p>
+<h3>role</h3>
+<p>Holds a captured known-good state and metadata binding the current source hash to the saved backup hash.</p>
+<h3>interface</h3>
+<p>Files backup-state.json and checkpoint.json.</p>
+<h3>name</h3>
+<p>Approved plan</p>
+<h3>role</h3>
+<p>Binds the target API digest, evidence, baseline state hash, checkpoint hash, worker pin, and rollout timing to one approval decision.</p>
+<h3>interface</h3>
+<p>JSON file at /opt/lab-classroom/class82/plan.json.</p>
+<h3>name</h3>
+<p>Durable audit stream</p>
+<h3>role</h3>
+<p>Appends initialization, checkpoint, approval, rejection, canary, observation, promotion, apply, and rollback records without replacing prior events.</p>
+<h3>interface</h3>
+<p>Newline-delimited JSON file at /opt/lab-classroom/class82/audit.jsonl.</p>
+<h3>name</h3>
+<p>Verification harness</p>
+<h3>role</h3>
+<p>Executes positive and negative scenarios and asserts planning immutability, fail-closed evidence handling, digest syntax, pin preservation, promotion, and rollback restoration.</p>
+<h3>interface</h3>
+<p>Python program at /opt/lab-classroom/class82/verify.py.</p>
+<h3>artifacts</h3>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/updater.py</p>
+<h3>type</h3>
+<p>executable Python source</p>
+<h3>lifecycle</h3>
+<p>Created during setup and retained for all scenarios.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/state.json</p>
+<h3>type</h3>
+<p>mutable simulated runtime state</p>
+<h3>lifecycle</h3>
+<p>Changed only by initialization, apply, or checkpoint restoration.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/catalog.json</p>
+<h3>type</h3>
+<p>desired-state and policy input</p>
+<h3>lifecycle</h3>
+<p>Read during planning; deliberately altered by negative verification cases.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/backup-state.json</p>
+<h3>type</h3>
+<p>known-good state snapshot</p>
+<h3>lifecycle</h3>
+<p>Created only by the explicit checkpoint command.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/checkpoint.json</p>
+<h3>type</h3>
+<p>checkpoint integrity metadata</p>
+<h3>lifecycle</h3>
+<p>Created only by the explicit checkpoint command.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/plan.json</p>
+<h3>type</h3>
+<p>approved update plan</p>
+<h3>lifecycle</h3>
+<p>Created after all pre-mutation gates pass.</p>
+<h3>path</h3>
+<p>/opt/lab-classroom/class82/audit.jsonl</p>
+<h3>type</h3>
+<p>append-only event stream</p>
+<h3>lifecycle</h3>
+<p>Appended by normal operations; reset only by the explicit init command.</p>
+<h3>data_flow</h3>
+<h3>stage</h3>
+<p>1</p>
+<h3>name</h3>
+<p>Capture</p>
+<h3>flow</h3>
+<p>state.json is copied to backup-state.json and both hashes are recorded in checkpoint.json.</p>
+<h3>stage</h3>
+<p>2</p>
+<h3>name</h3>
+<p>Plan</p>
+<h3>flow</h3>
+<p>The controller validates checkpoint integrity, digest syntax, required evidence fields, digest binding, severity policy, and declared compatibility before writing plan.json.</p>
+<h3>stage</h3>
+<p>3</p>
+<h3>name</h3>
+<p>Canary</p>
+<h3>flow</h3>
+<p>The first API instance changes to the approved digest while worker instances remain untouched.</p>
+<h3>stage</h3>
+<p>4</p>
+<h3>name</h3>
+<p>Observe</p>
+<h3>flow</h3>
+<p>The controller measures the configured interval and checks timeout, digest, dependency, schema, and health conditions.</p>
+<h3>stage</h3>
+<p>5</p>
+<h3>name</h3>
+<p>Promote or restore</p>
+<h3>flow</h3>
+<p>A healthy canary is promoted to the second API instance; a post-mutation failure restores backup-state.json.</p>
+<h3>stage</h3>
+<p>6</p>
+<h3>name</h3>
+<p>Audit</p>
+<h3>flow</h3>
+<p>Every decision and transition appends a JSON event to audit.jsonl.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>OCI Image Specification: https://github.com/opencontainers/image-spec</li>
+<li>Kubernetes Deployments documentation, including rolling updates and rollback: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/</li>
+<li>NIST Secure Software Development Framework SP 800-218: https://csrc.nist.gov/publications/detail/sp/800-218/final</li>
+<li>SLSA verification concepts: https://slsa.dev/spec/</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - OCI Image Specification: https://github.com/opencontainers/image-spec
+- Kubernetes Deployments documentation, including rolling updates and rollback: https…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Open Container Initiative Image Specification: https://github.com/opencontainers/image-spec</li>
+<li>OCI Distribution Specification: https://github.com/opencontainers/distribution-spec</li>
+<li>Kubernetes Deployment concepts: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/</li>
+<li>Kubernetes image documentation: https://kubernetes.io/docs/concepts/containers/images/</li>
+<li>NIST Secure Software Development Framework SP 800-218: https://csrc.nist.gov/publications/detail/sp/800-218/final</li>
+<li>SLSA specification: https://slsa.dev/spec/</li>
+<li>The Update Framework specification: https://theupdateframework.github.io/specification/latest/</li>
+<li>Python hashlib documentation: https://docs.python.org/3/library/hashlib.html</li>
+<li>Python json documentation: https://docs.python.org/3/library/json.html</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Open Container Initiative Image Specification: https://github.com/opencontainers/image-spec
+- OCI Distribution Specification: https://github.com/opencontai…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/15-compose-ops/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>

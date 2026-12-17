@@ -191,7 +191,25 @@
     },
     "81": {
       "redirect": "15-compose-ops/topics/03-image-version-pinning-and-controlled-updates/lesson.html"
+    },
+    "82": {
+      "redirect": "15-compose-ops/topics/04-safe-container-update-automation/lesson.html"
+    },
+    "83": {
+      "redirect": "15-compose-ops/topics/05-portainer-dockge-and-stack-management/lesson.html"
+    },
+    "84": {
+      "redirect": "15-compose-ops/topics/06-git-and-configuration-as-code/lesson.html"
+    },
+    "85": {
+      "redirect": "15-compose-ops/topics/07-ansible-fundamentals-for-homelabs/lesson.html"
+    },
+    "86": {
+      "redirect": "15-compose-ops/topics/08-secrets-management/lesson.html"
+    },
+    "87": {
+      "redirect": "16-observability/topics/01-metrics-collection-with-prometheus-compatible-to/lesson.html"
     }
   },
-  "updated_at": "2026-10-24T08:38:04Z"
+  "updated_at": "2026-12-17T09:26:35Z"
 }

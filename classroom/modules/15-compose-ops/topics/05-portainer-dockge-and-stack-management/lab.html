@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05-portainer-dockge-and-stack-management: Lab · Classroom</title>
+<meta name="description" content="05-portainer-dockge-and-stack-management: Lab">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/15-compose-ops/topics/05-portainer-dockge-and-stack-management/lab.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M15 LAB<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M15 LAB<small>lab</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-lab">Hands-on</span> 05-portainer-dockge-and-stack-management: Lab</h1>
+ <p class="lede">Guided practice + break/fix + lab gate.</p>
+ <div class="cr-osbar" role="group" aria-label="Command host">
+ <span>Show commands for:</span>
+ <button type="button" class="win" data-os="win" aria-pressed="false">Windows</button>
+ <button type="button" class="lin" data-os="lin" aria-pressed="true">Linux / macOS</button>
+</div>
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Compose Operations &amp; IaC<br />
+<strong>Activity type:</strong> Lab (Practice)<br />
+<strong>Lab risk:</strong> low<br />
+<strong>Objective:</strong> Explain the difference between Docker Compose, Portainer, and Dockge.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Before you start</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>A Linux host with Docker Engine and Docker Compose v2 installed.</li>
+<li>Permission to run read-only Docker CLI commands.</li>
+<li>An existing real directory at /opt/lab-classroom that is not a symbolic link.</li>
+<li>Basic familiarity with YAML, containers, images, ports, health checks, and environment variables.</li>
+<li>Portainer or Dockge is optional for the observation exercise; neither product is required for the command-line lab.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Compose is the recipe file that starts and stops your app group together.</div>
+ 
+</div></div></div><div class="cr-box cr-box-lab" id="lab"><div class="cr-box-head"><span class="cr-chip cr-chip-lab">Hands-on</span><h3>Guided lab</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do these steps in order, one time, without skipping. Each step should leave proof you can show later.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> If a step fails, stop and use Break/fix instead of inventing a new path.</div>
+</div><div class="cr-lab-path"><h4>goal</h4><p>Create and validate a Compose stack definition without deploying it, then prove that no project Docker objects were created.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create and validate a Compose stack definition without deploying it, then prove that no project Docker objects were created.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>mutation_boundary</h4><p>/opt/lab-classroom/class83/</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: /opt/lab-classroom/class83/</div>
+ 
+</div></div><div class="cr-lab-path"><h4>steps</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (steps)</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>1</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 1</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Confirm tools and classroom parent safety</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Confirm tools and classroom parent safety</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>docker version --format 'Engine client: {{.Client.Version}}'<br />
+docker compose version<br />
+test -d /opt/lab-classroom &amp;&amp; test "$(readlink -f -- /opt/lab-classroom)" = /opt/lab-classroom &amp;&amp; test ! -L /opt/lab-classroom</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Compose is the recipe file that starts and stops your app group together.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>Stop if any command fails. The final test ensures that the classroom parent exists, resolves to the expected canonical path, and is not a symbolic link.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Stop if any command fails.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>2</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 2</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Safely create the class directory</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Safely create the class directory</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>target=/opt/lab-classroom/class83; if [ -e "$target" ] || [ -L "$target" ]; then test -d "$target" &amp;&amp; test ! -L "$target" &amp;&amp; test "$(readlink -f -- "$target")" = "$target"; fi &amp;&amp; sudo install -d -m 0755 "$target"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: target=/opt/lab-classroom/class83; if [ -e &quot;$target&quot; ] || [ -L &quot;$target&quot; ]; then test -d &quot;$target&quot; &amp;&amp; test !</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>An existing symbolic link or a path resolving somewhere else causes the command to stop before files are written.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: An existing symbolic link or a path resolving somewhere else causes the command to stop before files are written.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>3</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 3</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Record the pre-validation Docker baseline</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Record the pre-validation Docker baseline</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class83 &amp;&amp; { echo '[containers]'; docker ps -a --filter label=com.docker.compose.project=class83-observe --format '{{.ID}} {{.Names}}' | sort; echo '[networks]'; docker network ls --filter label=com.docker.compose.project=class83-observe --format '{{.ID}} {{.Name}}' | sort; echo '[volumes]'; docker volume ls --filter label=com.docker.compose.project=class83-observe --format '{{.Name}}' | sort; echo '[image]'; docker image inspect nginx:1.27-alpine --format '{{.Id}}' 2&gt;/dev/null || true; } | sudo tee baseline.objects &gt;/dev/null</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A Docker network is a private chat room so containers can find each other by name.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>This baseline is captured before the Compose source is written or validated. It records project-labeled containers, networks, volumes, and whether the exact image reference is already local.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: This baseline is captured before the Compose source is written or validated.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>4</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 4</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Write a syntactically valid Compose model</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Write a syntactically valid Compose model</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>sudo tee /opt/lab-classroom/class83/compose.yaml &gt;/dev/null &lt;&lt;'YAML'<br />
+services:<br />
+  class83-web:<br />
+    image: nginx:1.27-alpine<br />
+    ports:<br />
+      - "${CLASS83_PORT:-18083}:80"<br />
+    healthcheck:<br />
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ || exit 1"]<br />
+      interval: 30s<br />
+      timeout: 5s<br />
+      retries: 3<br />
+    labels:<br />
+      academy.otaconskeep/class: "83"<br />
+      academy.otaconskeep/purpose: "validation-only"<br />
+YAML<br />
+sudo tee /opt/lab-classroom/class83/.env &gt;/dev/null &lt;&lt;'ENV'<br />
+CLASS83_PORT=18083<br />
+COMPOSE_PROJECT_NAME=class83-observe<br />
+ENV</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>The quoted heredoc delimiters preserve the variable expression for Compose while writing actual double-quote characters into YAML. They do not write backslashes before the quotes.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> YAML is the indented text file that describes your services. Spaces matter.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>5</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 5</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Inspect the exact source files</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Inspect the exact source files</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class83 &amp;&amp; sed -n '1,120p' compose.yaml<br />
+cd /opt/lab-classroom/class83 &amp;&amp; sed -n '1,20p' .env<br />
+cd /opt/lab-classroom/class83 &amp;&amp; grep -Fqx 'CLASS83_PORT=18083' .env &amp;&amp; grep -Fqx 'COMPOSE_PROJECT_NAME=class83-observe' .env</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> YAML is the indented text file that describes your services. Spaces matter.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>Confirm that the port and health-check strings contain ordinary double quotes and no literal backslashes before those quotes.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A port is the door number you use in the browser to open the app.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>6</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 6</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Validate and render without deployment</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Validate and render without deployment</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class83 &amp;&amp; docker compose --env-file .env -f compose.yaml config --quiet<br />
+cd /opt/lab-classroom/class83 &amp;&amp; docker compose --env-file .env -f compose.yaml config | sudo tee rendered.yaml &gt;/dev/null<br />
+cd /opt/lab-classroom/class83 &amp;&amp; test -s rendered.yaml &amp;&amp; ! grep -Fq '${CLASS83_PORT' rendered.yaml &amp;&amp; grep -Fq '18083' rendered.yaml &amp;&amp; grep -Fq 'wget -qO- http://127.0.0.1/ || exit 1' rendered.yaml</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>These commands only parse and render the Compose model. Do not run docker compose up, create, start, pull, or any deployment action.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Compose is the recipe file that starts and stops your app group together.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>7</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 7</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Record and compare the post-validation inventory</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Record and compare the post-validation inventory</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class83 &amp;&amp; { echo '[containers]'; docker ps -a --filter label=com.docker.compose.project=class83-observe --format '{{.ID}} {{.Names}}' | sort; echo '[networks]'; docker network ls --filter label=com.docker.compose.project=class83-observe --format '{{.ID}} {{.Name}}' | sort; echo '[volumes]'; docker volume ls --filter label=com.docker.compose.project=class83-observe --format '{{.Name}}' | sort; echo '[image]'; docker image inspect nginx:1.27-alpine --format '{{.Id}}' 2&gt;/dev/null || true; } | sudo tee after.objects &gt;/dev/null<br />
+cd /opt/lab-classroom/class83 &amp;&amp; diff -u baseline.objects after.objects</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A Docker network is a private chat room so containers can find each other by name.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>A successful comparison produces no diff output and exits with status zero. This establishes that validation did not create project objects or pull the declared image.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: A successful comparison produces no diff output and exits with status zero.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>8</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 8</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Optionally observe Portainer or Dockge without making changes</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Optionally observe Portainer or Dockge without making changes</div>
+ 
+</div></div><div class="cr-lab-path"><h4>optional</h4><p>True</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: True</div>
+ 
+</div></div><div class="cr-lab-path"><h4>read_only_checklist</h4><p>Open the installed manager through its normal trusted URL.<br />
+Look for the class83-observe project name or a container named for class83-web.<br />
+Confirm that no such running stack or container exists, because the lab performed validation only.<br />
+Review an unrelated existing application only if authorized and note whether the interface identifies its source, ownership, or external status.<br />
+Do not click deploy, update, edit, adopt, import, start, stop, restart, recreate, remove, or delete.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>allowed_outcomes</h4><p>Portainer or Dockge is not installed.<br />
+No class83-observe stack or container is shown.<br />
+Ownership is clearly identified for an authorized existing application.<br />
+Ownership cannot be determined from the installed version or current permissions and is recorded as unknown.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>notes</h4><p>This is an explicitly optional, non-mutating observation. Unknown ownership is a valid result and must not be resolved by changing the endpoint.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Expected results</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>/opt/lab-classroom/class83 contains compose.yaml, .env, baseline.objects, rendered.yaml, and after.objects.</li>
+<li>The .env file contains CLASS83_PORT=18083 and COMPOSE_PROJECT_NAME=class83-observe as exact lines.</li>
+<li>docker compose config --quiet exits successfully.</li>
+<li>rendered.yaml contains the resolved port value 18083 and no unresolved ${CLASS83_PORT expression.</li>
+<li>rendered.yaml contains the health-check command wget -qO- http://127.0.0.1/ || exit 1.</li>
+<li>baseline.objects and after.objects are identical.</li>
+<li>No class83-observe container, network, or volume is created.</li>
+<li>The nginx:1.27-alpine image is not pulled by configuration validation.</li>
+<li>An optional manager observation reports no deployed class83-observe stack; manager ownership may legitimately remain unknown.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Verification</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>[ ] Run: test "$(readlink -f -- /opt/lab-classroom/class83)" = /opt/lab-classroom/class83 &amp;&amp; test ! -L /opt/lab-classroom/class83</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; test -s compose.yaml &amp;&amp; test -s .env &amp;&amp; test -s baseline.objects &amp;&amp; test -s rendered.yaml &amp;&amp; test -s after.objects</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; grep -Fqx 'CLASS83_PORT=18083' .env &amp;&amp; grep -Fqx 'COMPOSE_PROJECT_NAME=class83-observe' .env</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; docker compose --env-file .env -f compose.yaml config --quiet</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; ! grep -Fq '${CLASS83_PORT' rendered.yaml &amp;&amp; grep -Fq '18083' rendered.yaml</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; grep -Fq 'wget -qO- http://127.0.0.1/ || exit 1' rendered.yaml</li>
+<li>[ ] Run: cd /opt/lab-classroom/class83 &amp;&amp; diff -u baseline.objects after.objects</li>
+<li>[ ] Run: docker ps -a --filter label=com.docker.compose.project=class83-observe --format '{{.ID}}' and verify that it prints nothing.</li>
+<li>[ ] Run: docker network ls --filter label=com.docker.compose.project=class83-observe --format '{{.ID}}' and verify that it prints nothing.</li>
+<li>[ ] Run: docker volume ls --filter label=com.docker.compose.project=class83-observe --format '{{.Name}}' and verify that it prints nothing.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box cr-box-break"><div class="cr-box-head"><span class="cr-chip cr-chip-break">Break / fix</span><h3>Break/fix</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Change only one thing at a time so you know what caused the failure.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The parent-directory safety test fails.</td>
+<td>/opt/lab-classroom does not exist, is a symbolic link, or resolves to a different canonical path.</td>
+<td>Stop the lab. Ask the administrator to provide a real /opt/lab-classroom directory. Do not weaken or bypass the path check.</td>
+</tr>
+<tr>
+<td>The class-directory creation command refuses an existing path.</td>
+<td>/opt/lab-classroom/class83 is a symbolic link, is not a directory, or resolves outside its expected canonical location.</td>
+<td>Do not write through the path. Inspect it with ls -ld and readlink -f, then have an administrator correct the classroom path.</td>
+</tr>
+<tr>
+<td>docker compose config reports an invalid port, an invalid interpolation format, or a YAML parsing error near the ports entry.</td>
+<td>The Compose file contains literal backslashes before double quotes, mismatched quotes, tabs, or a damaged ${CLASS83_PORT:-18083}:80 expression.</td>
+<td>Re-run the quoted-heredoc command from step 4. Inspect with sed -n '1,120p' compose.yaml and confirm the line is exactly - "${CLASS83_PORT:-18083}:80" with real double quotes and no backslashes.</td>
+</tr>
+<tr>
+<td>docker compose config reports an error near healthcheck.test or the rendered command contains escaped quote characters.</td>
+<td>The health-check YAML array was copied with literal backslashes, malformed brackets, or missing quotation marks.</td>
+<td>Recreate compose.yaml from step 4. The source must contain test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/</td>
+</tr>
+<tr>
+<td>The rendered model still contains ${CLASS83_PORT or does not contain 18083.</td>
+<td>The .env file is missing, has a misspelled key, or the command was run from another directory without --env-file.</td>
+<td>Verify the exact .env lines, then run the validation command from /opt/lab-classroom/class83 with --env-file .env.</td>
+</tr>
+<tr>
+<td>Docker commands return permission denied for the Docker socket.</td>
+<td>The current account lacks authorized access to Docker Engine.</td>
+<td>Stop and request approved Docker access from the administrator. Do not change socket permissions.</td>
+</tr>
+<tr>
+<td>diff shows a newly created class83-observe object.</td>
+<td>A deployment command was run separately, another operator used the same project name, or a manager created resources during the lab.</td>
+<td>Do not claim successful non-deployment verification. Inspect the diff and Docker object labels, identify the responsible action, and remove resources only through the authorized owner or manager.</td>
+</tr>
+<tr>
+<td>diff shows that the nginx image appeared after validation.</td>
+<td>Another process pulled the image concurrently, or a pull or deployment command was run in addition to docker compose config.</td>
+<td>Review shell history and concurrent activity. Repeat the exercise during a controlled window with a fresh baseline; do not delete a shared image merely to make the comparison pass.</td>
+</tr>
+<tr>
+<td>Portainer or Dockge does not show class83-observe.</td>
+<td>The lab never deployed a stack, so no manager-visible application objects exist.</td>
+<td>Treat this as the expected result. Do not deploy the stack merely to populate the interface.</td>
+</tr>
+<tr>
+<td>The manager displays containers but does not permit stack editing or does not state ownership.</td>
+<td>The resources were created outside that manager, source metadata is unavailable, permissions are limited, or the installed version presents ownership differently.</td>
+<td>Record ownership as external or unknown based on available evidence. Do not adopt, import, or recreate resources during this lab.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Security</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>principles</h4><p>Treat access to Docker Engine as host-equivalent administrative access.<br />
+Do not expose or mount the Docker socket into an untrusted management container.<br />
+Use a single authoritative source for each stack to reduce drift and conflicting lifecycle operations.<br />
+Protect Compose files and environment files because they may contain secrets, endpoint addresses, or deployment metadata.<br />
+Prefer secret-management mechanisms over placing production credentials directly in .env files.<br />
+Use role-based access and least privilege in management interfaces.<br />
+Restrict manager interfaces to trusted networks and use authenticated encrypted access.<br />
+Review rendered Compose output before deployment because interpolation can change ports, image references, mounts, and commands.<br />
+Do not assume that a visible container is safely editable as a manager-owned stack.<br />
+Keep image references deliberately versioned and evaluate digest pinning for controlled production deployments.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Treat access to Docker Engine as host-equivalent administrative access.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>lab_specific</h4><p>The sample .env contains no secret. The lab performs read-only Docker inspection and local Compose rendering. It does not deploy containers, pull images, create Docker resources, or change a manager.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The sample .env contains no secret.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Rollback</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>scope</h4><p>Remove only files generated under /opt/lab-classroom/class83 after proving that the path is the expected real directory.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Remove only files generated under /opt/lab-classroom/class83 after proving that the path is the expected real directory.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>pre_cleanup_preview</h4><p>target=/opt/lab-classroom/class83; test -d "$target" &amp;&amp; test ! -L "$target" &amp;&amp; resolved=$(readlink -f -- "$target") &amp;&amp; test "$resolved" = "$target" &amp;&amp; find "$target" -mindepth 1 -depth -print</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: target=/opt/lab-classroom/class83; test -d &quot;$target&quot; &amp;&amp; test !</div>
+ 
+</div></div><div class="cr-prose-block"><h4>cleanup_command</h4><p>target=/opt/lab-classroom/class83; test -d "$target" &amp;&amp; test ! -L "$target" &amp;&amp; resolved=$(readlink -f -- "$target") &amp;&amp; test "$resolved" = "$target" &amp;&amp; test "$(readlink -f -- /opt/lab-classroom)" = /opt/lab-classroom &amp;&amp; sudo find "$target" -mindepth 1 -depth -delete &amp;&amp; sudo rmdir "$target"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: target=/opt/lab-classroom/class83; test -d &quot;$target&quot; &amp;&amp; test !</div>
+ 
+</div></div><div class="cr-prose-block"><h4>post_cleanup_verification</h4><p>test ! -e /opt/lab-classroom/class83 &amp;&amp; test ! -L /opt/lab-classroom/class83</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: test !</div>
+ 
+</div></div><div class="cr-prose-block"><h4>docker_cleanup</h4><p>No Docker cleanup is expected because the lab does not deploy anything. If project objects exist, investigate their owner instead of deleting them as part of this rollback.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: No Docker cleanup is expected because the lab does not deploy anything.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>recovery</h4><p>Deleted classroom files can be recreated by repeating lab steps 1 through 7. This rollback does not provide recovery for unrelated data and therefore refuses symbolic or noncanonical targets.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Deleted classroom files can be recreated by repeating lab steps 1 through 7.</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="lesson.html">← Lesson</a><a href="homework.html">Homework →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
