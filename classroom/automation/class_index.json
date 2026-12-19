@@ -227,7 +227,25 @@
     },
     "93": {
       "redirect": "17-local-ai/topics/02-nvidia-container-toolkit-and-gpu-containers/lesson.html"
+    },
+    "94": {
+      "redirect": "17-local-ai/topics/03-ollama-installation-and-model-management/lesson.html"
+    },
+    "95": {
+      "redirect": "17-local-ai/topics/04-model-formats-context-and-quantization/lesson.html"
+    },
+    "96": {
+      "redirect": "17-local-ai/topics/05-open-webui/lesson.html"
+    },
+    "97": {
+      "redirect": "17-local-ai/topics/06-multi-gpu-inference-and-local-model/lesson.html"
+    },
+    "98": {
+      "redirect": "17-local-ai/topics/07-retrieval-augmented-generation/lesson.html"
+    },
+    "99": {
+      "redirect": "17-local-ai/topics/08-embeddings-and-vector-databases/lesson.html"
     }
   },
-  "updated_at": "2026-12-17T11:24:36Z"
+  "updated_at": "2026-12-19T10:40:23Z"
 }

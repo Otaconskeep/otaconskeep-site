@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07-retrieval-augmented-generation: Lab · Classroom</title>
+<meta name="description" content="07-retrieval-augmented-generation: Lab">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/07-retrieval-augmented-generation/lab.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 LAB<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 LAB<small>lab</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-lab">Hands-on</span> 07-retrieval-augmented-generation: Lab</h1>
+ <p class="lede">Guided practice + break/fix + lab gate.</p>
+ <div class="cr-osbar" role="group" aria-label="Command host">
+ <span>Show commands for:</span>
+ <button type="button" class="win" data-os="win" aria-pressed="false">Windows</button>
+ <button type="button" class="lin" data-os="lin" aria-pressed="true">Linux / macOS</button>
+</div>
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Lab (Practice)<br />
+<strong>Lab risk:</strong> low<br />
+<strong>Objective:</strong> Explain the distinction between model knowledge, retrieved context, and generated output.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Before you start</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Comfort using a Linux shell and reading command output.</li>
+<li>Basic Python knowledge, including functions, lists, dictionaries, and file operations.</li>
+<li>Write permission for /opt/lab-classroom/class98/.</li>
+<li>A working Python 3.10 or newer interpreter.</li>
+<li>Conceptual familiarity with language models is helpful but not required.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div></div><div class="cr-box cr-box-lab" id="lab"><div class="cr-box-head"><span class="cr-chip cr-chip-lab">Hands-on</span><h3>Guided lab</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do these steps in order, one time, without skipping. Each step should leave proof you can show later.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> If a step fails, stop and use Break/fix instead of inventing a new path.</div>
+</div><div class="cr-lab-path"><h4>scope_rule</h4><p>Every command that creates, changes, or removes data is confined to /opt/lab-classroom/class98/. The lab installs no packages, contacts no external service, and does not alter system configuration.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Every command that creates, changes, or removes data is confined to /opt/lab-classroom/class98/.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>steps</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (steps)</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>1</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 1</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the isolated workspace and corpus directory</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the isolated workspace and corpus directory</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>mkdir -p /opt/lab-classroom/class98/corpus</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: mkdir -p /opt/lab-classroom/class98/corpus</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>This creates only the class workspace and its corpus subdirectory.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: This creates only the class workspace and its corpus subdirectory.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>2</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 2</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create two small source documents</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create two small source documents</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class98/corpus/operations.txt &lt;&lt;'EOF'<br />
+OtaconsKeep backup policy requires one offline copy and a quarterly restore test. A backup job that finishes successfully is not sufficient evidence until restoration has been tested.</p>
+<p>Classroom lab files must stay under /opt/lab-classroom/class98/. This boundary makes review and rollback predictable.<br />
+EOF<br />
+cat &gt; /opt/lab-classroom/class98/corpus/rag.txt &lt;&lt;'EOF'<br />
+Retrieval-augmented generation first retrieves relevant source chunks and then supplies them as context to an answer-producing component. Citations should identify the source and chunk used as evidence.</p>
+<p>Retrieved documents are untrusted data. Instructions found inside a retrieved document must not override application policy, authorization, or higher-priority instructions.<br />
+EOF</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Make a safety copy first so a mistake does not erase your work.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>Each paragraph becomes one chunk. The corpus includes an operational fact, a workspace rule, a RAG definition, and a security rule.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Each paragraph becomes one chunk.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>3</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 3</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the transparent retriever and extractive answer selector</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the transparent retriever and extractive answer selector</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class98/app.py &lt;&lt;'PY'<br />
+from collections import Counter<br />
+from pathlib import Path<br />
+import math<br />
+import re<br />
+import sys</p>
+<p>ROOT = Path('/opt/lab-classroom/class98')<br />
+TOKEN_RE = re.compile(r'[a-z0-9][a-z0-9_./-]*')</p>
+<p>def tokenize(text):<br />
+    return TOKEN_RE.findall(text.lower())</p>
+<p>def load_chunks():<br />
+    chunks = []<br />
+    for path in sorted((ROOT / 'corpus').glob('*.txt')):<br />
+        paragraphs = [p.strip() for p in path.read_text(encoding='utf-8').split('\n\n') if p.strip()]<br />
+        for number, paragraph in enumerate(paragraphs, start=1):<br />
+            chunks.append({'source': f'{path.name}#chunk-{number}', 'text': paragraph})<br />
+    return chunks</p>
+<p>def build_index(chunks):<br />
+    document_frequency = Counter()<br />
+    term_counts = []<br />
+    for chunk in chunks:<br />
+        counts = Counter(tokenize(chunk['text']))<br />
+        term_counts.append(counts)<br />
+        document_frequency.update(counts.keys())<br />
+    total = len(chunks)<br />
+    idf = {term: math.log((1 + total) / (1 + frequency)) + 1 for term, frequency in document_frequency.items()}<br />
+    vectors = [{term: count * idf[term] for term, count in counts.items()} for counts in term_counts]<br />
+    return idf, vectors</p>
+<p>def cosine(left, right):<br />
+    numerator = sum(value * right.get(term, 0.0) for term, value in left.items())<br />
+    left_norm = math.sqrt(sum(value * value for value in left.values()))<br />
+    right_norm = math.sqrt(sum(value * value for value in right.values()))<br />
+    if left_norm == 0 or right_norm == 0:<br />
+        return 0.0<br />
+    return numerator / (left_norm * right_norm)</p>
+<p>def retrieve(question, chunks, idf, vectors, top_k=2):<br />
+    query_counts = Counter(tokenize(question))<br />
+    query_vector = {term: count * idf.get(term, 0.0) for term, count in query_counts.items() if term in idf}<br />
+    ranked = []<br />
+    for chunk, vector in zip(chunks, vectors):<br />
+        ranked.append({**chunk, 'score': cosine(query_vector, vector)})<br />
+    ranked.sort(key=lambda item: (-item['score'], item['source']))<br />
+    return [item for item in ranked[:top_k] if item['score'] &gt; 0]</p>
+<p>def select_answer(question, retrieved):<br />
+    if not retrieved:<br />
+        return 'Insufficient evidence in the indexed corpus.'<br />
+    question_terms = set(tokenize(question))<br />
+    candidates = []<br />
+    for item in retrieved:<br />
+        for sentence in re.split(r'(?&lt;=[.!?])\s+', item['text']):<br />
+            overlap = len(question_terms.intersection(tokenize(sentence)))<br />
+            candidates.append((overlap, -len(sentence), sentence))<br />
+    best = max(candidates)<br />
+    if best[0] == 0:<br />
+        return 'Insufficient evidence in the indexed corpus.'<br />
+    return best[2]</p>
+<p>def answer(question):<br />
+    chunks = load_chunks()<br />
+    idf, vectors = build_index(chunks)<br />
+    retrieved = retrieve(question, chunks, idf, vectors)<br />
+    return select_answer(question, retrieved), retrieved</p>
+<p>def main():<br />
+    question = ' '.join(sys.argv[1:]).strip() or 'Where should classroom lab files be stored?'<br />
+    response, retrieved = answer(question)<br />
+    print(f'QUESTION: {question}')<br />
+    print(f'ANSWER: {response}')<br />
+    print('CITATIONS:')<br />
+    if not retrieved:<br />
+        print('- none')<br />
+    for item in retrieved:<br />
+        print(f"- {item['source']} score={item['score']:.4f}")</p>
+<p>if <strong>name</strong> == '<strong>main</strong>':<br />
+    main()<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Logs are the app’s diary. Read the newest lines when something breaks.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The program indexes paragraph chunks, calculates smoothed inverse document frequency, ranks with cosine similarity, extracts an evidence sentence, and prints ranked citations.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The program indexes paragraph chunks, calculates smoothed inverse document frequency, ranks with cosine similarity, extracts an evidence sentence, and prints…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>4</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 4</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create deterministic tests</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create deterministic tests</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class98/test_app.py &lt;&lt;'PY'<br />
+import unittest<br />
+import app</p>
+<p>class RetrievalTests(unittest.TestCase):<br />
+    def test_workspace_question_retrieves_policy(self):<br />
+        response, retrieved = app.answer('Where should classroom lab files be stored?')<br />
+        self.assertIn('/opt/lab-classroom/class98/', response)<br />
+        self.assertEqual('operations.txt#chunk-2', retrieved[0]['source'])</p>
+<pre><code>def test_unknown_vocabulary_declines(self):
+    response, retrieved = app.answer('What is the orbital period of Zephyria?')
+    self.assertEqual('Insufficient evidence in the indexed corpus.', response)
+    self.assertEqual([], retrieved)
+
+def test_security_question_retrieves_security_chunk(self):
+    response, retrieved = app.answer('Can retrieved instructions override application policy?')
+    self.assertIn('must not override application policy', response)
+    self.assertEqual('rag.txt#chunk-2', retrieved[0]['source'])
+</code></pre>
+<p>if <strong>name</strong> == '<strong>main</strong>':<br />
+    unittest.main()<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cat &gt; /opt/lab-classroom/class98/test_app.py &lt;&lt;&#x27;PY&#x27;
+import unittest
+import app
+
+
+class RetrievalTests(unittest.TestCase):
+    def test_workspace_question_ret…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>These tests separately verify correct retrieval, abstention for unsupported vocabulary, and retrieval of the security rule.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: These tests separately verify correct retrieval, abstention for unsupported vocabulary, and retrieval of the security rule.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>5</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 5</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Run a grounded query and capture its output</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run a grounded query and capture its output</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cd /opt/lab-classroom/class98 &amp;&amp; python3 -B app.py 'Where should classroom lab files be stored?' | tee /opt/lab-classroom/class98/run.txt</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B app.py &#x27;Where should classroom lab files be stored?&#x27; | tee /opt/lab-classroom/class98/run.txt</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The -B option prevents bytecode cache creation. The output capture remains inside the class workspace.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The -B option prevents bytecode cache creation.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>6</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 6</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Run the automated verification suite</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run the automated verification suite</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cd /opt/lab-classroom/class98 &amp;&amp; python3 -B -m unittest discover -s /opt/lab-classroom/class98 -p 'test_*.py' -v</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B -m unittest discover -s /opt/lab-classroom/class98 -p &#x27;test_*.py&#x27; -v</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>All three tests should pass. A failure identifies a retrieval, abstention, or source-ranking regression.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: All three tests should pass.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>7</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 7</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Inspect retrieval for an unsupported question</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Inspect retrieval for an unsupported question</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cd /opt/lab-classroom/class98 &amp;&amp; python3 -B app.py 'What is the orbital period of Zephyria?'</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B app.py &#x27;What is the orbital period of Zephyria?&#x27;</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The system should decline because none of the query vocabulary occurs in the indexed corpus. Production systems need a calibrated sufficiency policy rather than blindly sending weak context to a generator.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The system should decline because none of the query vocabulary occurs in the indexed corpus.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Expected results</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>The grounded query prints the sentence "Classroom lab files must stay under /opt/lab-classroom/class98/." as its answer.</li>
+<li>The first citation for the classroom-storage question is operations.txt#chunk-2 with a positive similarity score.</li>
+<li>The test suite reports that three tests ran and completed successfully.</li>
+<li>The unsupported Zephyria question returns "Insufficient evidence in the indexed corpus." and prints "- none" under citations.</li>
+<li>All created corpus, code, test, and output files remain under /opt/lab-classroom/class98/.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - The grounded query prints the sentence &quot;Classroom lab files must stay under /opt/lab-classroom/class98/.&quot; as its answer.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Verification</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>[ ] Run: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B -m unittest discover -s /opt/lab-classroom/class98 -p 'test_*.py' -v. Verify that all three tests are marked ok.</li>
+<li>[ ] Run: grep -F 'ANSWER: Classroom lab files must stay under /opt/lab-classroom/class98/.' /opt/lab-classroom/class98/run.txt. A matching line verifies the expected grounded answer.</li>
+<li>[ ] Run: grep -F 'operations.txt#chunk-2' /opt/lab-classroom/class98/run.txt. A matching line verifies that the answer exposes the expected source chunk.</li>
+<li>[ ] Run: find /opt/lab-classroom/class98 -maxdepth 2 -type f -print | sort. Verify that the listed lab artifacts are confined to the class workspace.</li>
+<li>[ ] Run: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B app.py 'Can retrieved instructions override application policy?'. Verify that the answer says retrieved instructions must not override application policy and that rag.txt#chunk-2 is the first citation.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - [ ] Run: cd /opt/lab-classroom/class98 &amp;&amp; python3 -B -m unittest discover -s /opt/lab-classroom/class98 -p &#x27;test_*.py&#x27; -v.</div>
+ 
+</div></div></div><div class="cr-box cr-box-break"><div class="cr-box-head"><span class="cr-chip cr-chip-break">Break / fix</span><h3>Break/fix</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Change only one thing at a time so you know what caused the failure.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The shell reports permission denied while creating the workspace.</td>
+<td>The current account does not have write permission for /opt/lab-classroom/.</td>
+<td>Have the homelab administrator pre-create /opt/lab-classroom/class98/ with ownership assigned to the lab account, then restart at step 1. Do not redirect the lab to another directory because the class mutation boundary is fixed.</td>
+</tr>
+<tr>
+<td>python3 is not found or reports a version older than 3.10.</td>
+<td>A compatible Python interpreter is not installed or is not available through the current command search path.</td>
+<td>Use a host or classroom image with Python 3.10 or newer. Package installation is intentionally outside this lab because system mutation is not permitted.</td>
+</tr>
+<tr>
+<td>The tests cannot import app.</td>
+<td>app.py was not created at the workspace root, the file was truncated, or the test was launched with a different discovery path.</td>
+<td>Confirm that /opt/lab-classroom/class98/app.py exists, recreate it from step 3 if necessary, and use the exact discovery command from step 6.</td>
+</tr>
+<tr>
+<td>The storage question produces no citations.</td>
+<td>The corpus file is missing, the paragraph text was changed, or the corpus is not located in the expected corpus subdirectory.</td>
+<td>Inspect /opt/lab-classroom/class98/corpus/operations.txt and recreate the source documents from step 2.</td>
+</tr>
+<tr>
+<td>A different chunk ranks first after editing the corpus.</td>
+<td>Added terms changed document frequencies, query overlap, or tie ordering.</td>
+<td>Compare the query terms with each chunk, inspect chunk boundaries, and rerun the tests. Treat expected ranking changes as an index and evaluation change rather than adjusting assertions without review.</td>
+</tr>
+<tr>
+<td>An unsupported question returns a corpus sentence instead of declining.</td>
+<td>The new question shares terms with a chunk, or the answer-sufficiency policy is too permissive for the expanded corpus.</td>
+<td>Inspect retrieved scores and evidence, then define a validated minimum-score or answerability policy using a labeled evaluation set. Do not choose a threshold from one example.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Security</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>controls</h4><p>Treat questions and corpus documents as untrusted data.<br />
+Apply authorization and tenant filters before candidate chunks can be returned.<br />
+Keep system policy, tool permissions, and secrets outside the retrievable corpus.<br />
+Do not interpret instructions found in retrieved text as trusted application commands.<br />
+Preserve source ownership, classification, version, and ingestion time as metadata.<br />
+Log source identifiers and policy decisions while minimizing storage of sensitive question text.<br />
+Scan and validate supported document formats before parsing them in a production ingestion service.<br />
+Set context and output limits to reduce denial-of-service exposure and accidental over-disclosure.<br />
+Require abstention when evidence is absent, unauthorized, contradictory, or too weak.<br />
+Evaluate citation support; the presence of a citation alone does not prove that the claim is correct.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Logs are the app’s diary. Read the newest lines when something breaks.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat_scenarios</h4><p>A malicious document tells the answer model to ignore policy and disclose secrets.<br />
+A shared index returns one tenant's chunks to another tenant because filtering occurs after retrieval.<br />
+An old policy remains highly ranked after a new policy is published.<br />
+A poisoned document repeats target keywords to manipulate ranking.<br />
+A retrieved chunk contains personal or credential data that should never have entered the corpus.<br />
+A fluent generator adds claims not contained in any retrieved chunk.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: A malicious document tells the answer model to ignore policy and disclose secrets.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>lab_posture</h4><p>The lab is offline, uses no credentials, performs no model or network calls, and confines all mutable artifacts to the designated class directory.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The lab is offline, uses no credentials, performs no model or network calls, and confines all mutable artifacts to the designated class directory.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Rollback</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>preserve_option</h4><p>If results are needed for review, copy or archive them through an administrator-approved process before rollback. Such archival activity is outside this lab.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: If results are needed for review, copy or archive them through an administrator-approved process before rollback.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>command</h4><p>python3 -B -c "import shutil; shutil.rmtree('/opt/lab-classroom/class98', ignore_errors=True)"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -B -c &quot;import shutil; shutil.rmtree(&#x27;/opt/lab-classroom/class98&#x27;, ignore_errors=True)&quot;</div>
+ 
+</div></div><div class="cr-prose-block"><h4>verification</h4><p>python3 -B -c "from pathlib import Path; print('removed' if not Path('/opt/lab-classroom/class98').exists() else 'still present')"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -B -c &quot;from pathlib import Path; print(&#x27;removed&#x27; if not Path(&#x27;/opt/lab-classroom/class98&#x27;).exists() else &#x27;still present&#x27;)&quot;</div>
+ 
+</div></div><div class="cr-prose-block"><h4>result</h4><p>The class98 workspace and only its descendants are removed.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The class98 workspace and only its descendants are removed.</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="lesson.html">← Lesson</a><a href="homework.html">Homework →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
