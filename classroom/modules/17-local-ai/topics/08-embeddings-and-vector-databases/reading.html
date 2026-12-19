@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08-embeddings-and-vector-databases: Reading · Classroom</title>
+<meta name="description" content="08-embeddings-and-vector-databases: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/08-embeddings-and-vector-databases/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 08-embeddings-and-vector-databases: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Explain what an embedding is and how it differs from the original text</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding</td>
+<td>A numerical vector produced from an input such as text, an image, or audio. Inputs judged similar by the encoder are intended to occupy nearby regions of vector space.</td>
+</tr>
+<tr>
+<td>Dimension</td>
+<td>One coordinate in a vector. An embedding model has a fixed output dimension, and vectors compared in one index must have compatible dimensions.</td>
+</tr>
+<tr>
+<td>Embedding model</td>
+<td>The encoder and preprocessing contract that maps an input into a vector. Its identity, version, tokenizer, normalization, and output dimension are operational metadata.</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>Scaling a vector to a standard magnitude, commonly unit length. Unit normalization makes the dot product equivalent to cosine similarity.</td>
+</tr>
+<tr>
+<td>Cosine similarity</td>
+<td>A measure of the angle between two vectors, calculated as their dot product divided by the product of their magnitudes.</td>
+</tr>
+<tr>
+<td>Vector database</td>
+<td>A data system designed to store vectors and associated records and to retrieve nearby vectors using exact or approximate similarity search.</td>
+</tr>
+<tr>
+<td>Nearest neighbor</td>
+<td>A stored vector selected because it is closest to a query vector under a configured distance or similarity function.</td>
+</tr>
+<tr>
+<td>Exact search</td>
+<td>A search that compares the query with every candidate vector. It is simple and gives exact results but scales linearly with the number of vectors.</td>
+</tr>
+<tr>
+<td>Approximate nearest neighbor</td>
+<td>An indexed search method that trades some recall or exactness for lower latency and reduced search work.</td>
+</tr>
+<tr>
+<td>Metadata filtering</td>
+<td>Restricting vector-search candidates using attributes such as tenant, document type, owner, date, or authorization scope.</td>
+</tr>
+<tr>
+<td>Chunking</td>
+<td>Splitting a larger document into smaller independently embedded units so retrieval can identify relevant passages.</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>In retrieval evaluation, the fraction of relevant items that the search system successfully returns.</td>
+</tr>
+<tr>
+<td>Model drift</td>
+<td>A change in vectors or retrieval behavior caused by replacing an encoder, changing preprocessing, or modifying source data.</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Retrieval-augmented generation, a pattern in which retrieved context is supplied to a generative model to help produce an answer.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>An embedding is a fixed-length numerical representation of an input. A useful text embedding model attempts to place text with related meaning near other related text, even when the wording is not identical. The vector is not the document itself, and an individual coordinate usually has no simple human-readable interpretation. A complete retrieval system therefore retains the source text or a reference to it, the vector, metadata, and the exact encoder contract used to create that vector.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: An embedding is a fixed-length numerical representation of an input.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Vector comparison requires consistency. A query encoded with a different model, dimension, tokenizer, or normalization policy is generally not comparable to vectors already in an index. Production systems should record a model identifier and preprocessing version and should reject incompatible queries rather than silently returning misleading results. Replacing a model normally requires re-embedding the corpus into a new collection or versioned index. A safe migration builds and evaluates the new index before switching readers.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Vector comparison requires consistency.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Cosine similarity measures vector direction rather than raw magnitude. For vectors a and b, cosine similarity is dot(a,b)/(norm(a)*norm(b)). If vectors are normalized to length one, the formula reduces to a dot product. Euclidean distance and inner product are also common, but the index configuration and query logic must agree on the metric. A number that looks larger is not automatically better unless the metric's direction and range are understood.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Cosine similarity measures vector direction rather than raw magnitude.</div>
+ 
+</div></div><div class="cr-prose-block"><p>The simplest vector search compares a query vector against every stored vector and sorts the scores. This exact brute-force approach is transparent and appropriate for a small lab, but its work grows with the number of records. Specialized vector databases use approximate nearest-neighbor structures such as graph- or partition-based indexes to reduce search work. Approximation introduces tuning choices involving memory, build time, query latency, and recall. Those tradeoffs must be measured against a representative dataset; this lesson does not claim a benchmark.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The simplest vector search compares a query vector against every stored vector and sorts the scores.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Chunking is as important as model choice. Embedding an entire long manual may blur several unrelated topics into one vector, while extremely small chunks may lose context. Useful chunks normally carry metadata such as source document, section, tenant, owner, and revision. Retrieval should apply authorization and tenant filtering before content is exposed. A high similarity score is relevance evidence, not an authorization decision and not proof that a passage is true.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Chunking is as important as model choice.</div>
+ 
+</div></div><div class="cr-prose-block"><p>The lab uses signed token hashing to create deterministic normalized vectors. Exact token overlap tends to produce similarity, allowing students to inspect dimensions, storage, and ranking without downloading a model. It is not a semantic language model: synonyms are not guaranteed to be close, hash collisions can occur, and the vectors should not be used to evaluate production retrieval quality. The implementation stores vectors as JSON inside SQLite and scans every row. Real systems commonly use native vector types, vector indexes, batching, and carefully versioned ingestion pipelines.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The lab uses signed token hashing to create deterministic normalized vectors.</div>
+ 
+</div></div><div class="cr-prose-block"><p>A retrieval pipeline typically performs source ingestion, validation, chunking, embedding, persistence, and indexing. At query time it validates the request, applies scope and authorization constraints, embeds the query with the matching model, retrieves candidates, optionally reranks them, and returns source references. In RAG, the retrieved passages become untrusted context for a generator. They can contain stale facts or hostile instructions, so the application must preserve source boundaries, enforce policy outside the model, and make citations available for review.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> The request app is the friendly front desk. Family uses it instead of the admin tools.</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>components</h3>
+<h3>name</h3>
+<p>Corpus</p>
+<h3>role</h3>
+<p>A local JSON file containing document identifiers, text, and topic metadata.</p>
+<h3>name</h3>
+<p>Deterministic encoder</p>
+<h3>role</h3>
+<p>Tokenizes text, hashes each token into one of 256 dimensions, applies a deterministic sign, and normalizes the resulting vector.</p>
+<h3>name</h3>
+<p>SQLite vector store</p>
+<h3>role</h3>
+<p>Stores document text, metadata, serialized vectors, and the embedding model contract.</p>
+<h3>name</h3>
+<p>Exact retriever</p>
+<h3>role</h3>
+<p>Encodes a query, reads every stored vector, calculates dot-product similarity between normalized vectors, and ranks the results.</p>
+<h3>name</h3>
+<p>Verification routine</p>
+<h3>role</h3>
+<p>Checks document count, vector dimension, vector norm, model metadata, and expected ranking for a controlled query.</p>
+<h3>data_flow</h3>
+<p>corpus.json -&gt; validation and tokenization<br />
+tokens -&gt; deterministic 256-dimensional encoder<br />
+normalized vectors plus source records -&gt; vectors.sqlite3<br />
+query text -&gt; the same encoder contract<br />
+query vector plus stored vectors -&gt; exact similarity scoring<br />
+ranked records -&gt; terminal output with identifiers, topics, scores, and text</p>
+<h3>storage_boundary</h3>
+<p>/opt/lab-classroom/class99/</p>
+<h3>production_contrast</h3>
+<p>The lab performs an exact scan and stores vectors as JSON for clarity. A production design may use a native vector column and approximate index, but it must still version the encoder, enforce metadata authorization, evaluate retrieval quality, and retain source provenance.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Python sqlite3 documentation: https://docs.python.org/3/library/sqlite3.html</li>
+<li>Python hashlib documentation: https://docs.python.org/3/library/hashlib.html</li>
+<li>SQLite documentation on database files and transactions: https://www.sqlite.org/docs.html</li>
+<li>NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Python sqlite3 documentation: https://docs.python.org/3/library/sqlite3.html
+- Python hashlib documentation: https://docs.python.org/3/library/hashlib.html…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Python sqlite3 module: https://docs.python.org/3/library/sqlite3.html</li>
+<li>Python hashlib module: https://docs.python.org/3/library/hashlib.html</li>
+<li>Python math module: https://docs.python.org/3/library/math.html</li>
+<li>SQLite documentation: https://www.sqlite.org/docs.html</li>
+<li>NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework</li>
+<li>OWASP Top 10 for Large Language Model Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/</li>
+<li>PostgreSQL pgvector project documentation: https://github.com/pgvector/pgvector</li>
+<li>FAISS documentation: https://faiss.ai/</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Python sqlite3 module: https://docs.python.org/3/library/sqlite3.html
+- Python hashlib module: https://docs.python.org/3/library/hashlib.html
+- Python math…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/17-local-ai/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03-ollama-installation-and-model-management: Reading · Classroom</title>
+<meta name="description" content="03-ollama-installation-and-model-management: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/03-ollama-installation-and-model-management/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 03-ollama-installation-and-model-management: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Explain the difference between the Ollama server, CLI client, model manifests, and content-addressed model blobs</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ollama server</td>
+<td>The long-running process that loads models, manages model storage, schedules inference, and exposes the local HTTP API.</td>
+</tr>
+<tr>
+<td>Ollama CLI</td>
+<td>The command-line client used to communicate with an Ollama server for operations such as pull, list, show, run, copy, and remove.</td>
+</tr>
+<tr>
+<td>Model tag</td>
+<td>A human-readable model reference such as qwen2.5:0.5b. A tag identifies a particular model variant but may not provide the immutability guarantees of a recorded content digest.</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>Metadata describing a model and the content-addressed layers required to use it.</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>A content-addressed file containing model weights or related data. Multiple model manifests may reference the same blob.</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>A representation that reduces the numerical precision of model weights to decrease storage and memory requirements, usually with a possible tradeoff in output quality.</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>The process of loading a trained model and generating output from an input prompt.</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>The bounded quantity of input and generated tokens that a model can consider during a request.</td>
+</tr>
+<tr>
+<td>Loopback interface</td>
+<td>A host-local network interface, represented here by 127.0.0.1, that is not directly reachable from another machine.</td>
+</tr>
+<tr>
+<td>Content digest</td>
+<td>A cryptographic identifier calculated from file content. Digests help detect accidental or malicious changes when compared with an independently trusted publisher value.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>Ollama combines two roles that should be understood separately. The ollama executable can act as a client, while <code>ollama serve</code> starts a server that owns model storage and performs inference. Client commands connect to the address selected by OLLAMA_HOST. This separation explains why a client can report connection errors even when its executable is installed correctly: installation of the binary does not prove that the server is running or reachable.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Ollama combines two roles that should be understood separately.</div>
+ 
+</div></div><div class="cr-prose-block"><p>The portable installation in this lesson extracts the official Linux archive beneath /opt/lab-classroom/class94/install rather than placing files in system directories. HOME, XDG_CACHE_HOME, XDG_CONFIG_HOME, XDG_DATA_HOME, TMPDIR, and OLLAMA_MODELS are also redirected beneath the class directory. This is important because merely placing the executable in an isolated directory does not automatically confine model downloads, caches, logs, or temporary files. The API is bound to 127.0.0.1:11495 so that it is available only to local processes. Port 11495 is used instead of the common default to reduce the chance of interfering with an existing Ollama installation.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-prose-block"><p>A model reference such as qwen2.5:0.5b identifies a manifest. Pulling the model downloads the manifest and its referenced blobs into OLLAMA_MODELS. Because blobs are content-addressed, two model names may share stored layers. Copying a model generally creates another model reference rather than duplicating every byte of the underlying weights. Removing a copied reference therefore does not necessarily remove shared data that another manifest still needs. <code>ollama list</code> displays locally available model references, while <code>ollama show</code> provides metadata and the effective model definition. <code>ollama ps</code> reports models currently loaded for inference rather than all models stored on disk.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: A model reference such as qwen2.5:0.5b identifies a manifest.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Model size, runtime memory, context length, quantization, accelerator support, and prompt workload all influence resource use. A successful download does not guarantee that the host has enough memory to load the model. This lesson deliberately uses a comparatively small published model tag, but it makes no performance promise: generation speed varies with processor, accelerator, memory bandwidth, software version, thermal conditions, and prompt characteristics. Do not infer a benchmark from whether the verification request finishes quickly or slowly.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> The request app is the friendly front desk. Family uses it instead of the admin tools.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Treat a model-serving API as an application endpoint, not as a harmless local utility. Prompts may contain credentials, private documents, source code, or personal information. Any process able to reach an unauthenticated Ollama endpoint may be able to submit prompts, consume compute resources, inspect model names, or request model operations supported by the API. Keep the listener on loopback for this exercise. If remote access is later required, place authentication, authorization, encryption, request limits, and logging policy in a reviewed access layer rather than exposing the native endpoint casually.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Downloading an archive over authenticated HTTPS protects transport but is not equivalent to verifying a pinned release against a publisher-provided digest or signature obtained through an independently trusted path. The lab records the downloaded archive's SHA-256 value for audit and repeatability, but that locally calculated value alone does not prove publisher authenticity. Production deployments should pin an approved version, obtain its expected digest from a trusted release process, compare before extraction, and retain provenance records. Inspect archive paths before extraction and never substitute unreviewed installation pipelines for explicit download, verification, and installation steps.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Downloading an archive over authenticated HTTPS protects transport but is not equivalent to verifying a pinned release against a publisher-provided digest or…</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>components</h3>
+<h3>name</h3>
+<p>Portable Ollama installation</p>
+<h3>location</h3>
+<p>/opt/lab-classroom/class94/install/</p>
+<h3>role</h3>
+<p>Contains the extracted Ollama executable and supporting libraries.</p>
+<h3>name</h3>
+<p>Ollama server</p>
+<h3>location</h3>
+<p>127.0.0.1:11495</p>
+<h3>role</h3>
+<p>Accepts local CLI and HTTP API requests, manages models, and performs inference.</p>
+<h3>name</h3>
+<p>Model store</p>
+<h3>location</h3>
+<p>/opt/lab-classroom/class94/models/</p>
+<h3>role</h3>
+<p>Stores model manifests and content-addressed blobs selected by OLLAMA_MODELS.</p>
+<h3>name</h3>
+<p>Runtime state</p>
+<h3>location</h3>
+<p>/opt/lab-classroom/class94/run/</p>
+<h3>role</h3>
+<p>Stores the laboratory PID file.</p>
+<h3>name</h3>
+<p>Logs</p>
+<h3>location</h3>
+<p>/opt/lab-classroom/class94/logs/</p>
+<h3>role</h3>
+<p>Captures standard output and standard error from the server.</p>
+<h3>name</h3>
+<p>Confined user and temporary data</p>
+<h3>location</h3>
+<p>/opt/lab-classroom/class94/home/, /opt/lab-classroom/class94/xdg/, and /opt/lab-classroom/class94/tmp/</p>
+<h3>role</h3>
+<p>Prevents the laboratory process from intentionally using the student's normal home, XDG, or temporary directories.</p>
+<h3>request_flow</h3>
+<p>The CLI or curl sends a request to 127.0.0.1:11495.<br />
+The Ollama server resolves the requested model manifest beneath the configured model directory.<br />
+The server loads required model layers subject to available host resources.<br />
+The runtime generates a response and returns it to the local client.<br />
+Server diagnostics are written to the laboratory log file.</p>
+<h3>trust_boundaries</h3>
+<p>The downloaded executable and model artifacts are external supply-chain inputs.<br />
+The loopback API is reachable by local processes and does not itself establish per-user authorization.<br />
+Prompts and generated responses cross from the client process into the model-serving process.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Ollama Linux documentation: https://github.com/ollama/ollama/blob/main/docs/linux.md</li>
+<li>Ollama API documentation: https://github.com/ollama/ollama/blob/main/docs/api.md</li>
+<li>Ollama model library: https://ollama.com/library</li>
+<li>Ollama GitHub releases: https://github.com/ollama/ollama/releases</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Ollama Linux documentation: https://github.com/ollama/ollama/blob/main/docs/linux.md
+- Ollama API documentation: https://github.com/ollama/ollama/blob/main…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Ollama project repository: https://github.com/ollama/ollama</li>
+<li>Ollama Linux installation documentation: https://github.com/ollama/ollama/blob/main/docs/linux.md</li>
+<li>Ollama API documentation: https://github.com/ollama/ollama/blob/main/docs/api.md</li>
+<li>Ollama model library: https://ollama.com/library</li>
+<li>Ollama qwen2.5 library page: https://ollama.com/library/qwen2.5</li>
+<li>Ollama release history: https://github.com/ollama/ollama/releases</li>
+<li>NIST Secure Software Development Framework: https://csrc.nist.gov/Projects/ssdf</li>
+<li>OWASP Machine Learning Security Top Ten: https://owasp.org/www-project-machine-learning-security-top-10/</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Ollama project repository: https://github.com/ollama/ollama
+- Ollama Linux installation documentation: https://github.com/ollama/ollama/blob/main/docs/linu…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/17-local-ai/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
