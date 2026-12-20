@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-document-ingestion-and-data-quality: Reading · Classroom</title>
+<meta name="description" content="09-document-ingestion-and-data-quality: Reading">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/09-document-ingestion-and-data-quality/reading.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 READING<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 READING<small>reading</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-learn">Instruction</span> 09-document-ingestion-and-data-quality: Reading</h1>
+ <p class="lede">Learn: instruction, vocabulary, worked example.</p>
+ 
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Reading (Learn)<br />
+<strong>Objective:</strong> Explain why document ingestion must be treated as a controlled data pipeline rather than a file-copy operation.</p></div><div class="cr-box cr-box-vocab"><div class="cr-box-head"><span class="cr-chip cr-chip-words">Words</span><h3>Vocabulary</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Come back here when a later step uses a term you forgot.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingestion</td>
+<td>The controlled process of reading source data, validating it, transforming it into a canonical representation, and recording the outcome.</td>
+</tr>
+<tr>
+<td>Canonical representation</td>
+<td>A consistent representation of equivalent data, such as normalized Unicode, standardized timestamps, sorted tags, and predictable JSON serialization.</td>
+</tr>
+<tr>
+<td>Structural validation</td>
+<td>Checking whether a record can be parsed and whether fields have the expected container and data types.</td>
+</tr>
+<tr>
+<td>Semantic validation</td>
+<td>Checking whether parsed values make sense for the pipeline, such as requiring a nonempty body and a timezone-aware timestamp.</td>
+</tr>
+<tr>
+<td>Content hash</td>
+<td>A digest calculated from normalized content and used to detect identical content or verify integrity.</td>
+</tr>
+<tr>
+<td>Deterministic identifier</td>
+<td>An identifier produced by a repeatable function so the same identity input always yields the same result.</td>
+</tr>
+<tr>
+<td>Quarantine</td>
+<td>A separate output for records that cannot be accepted safely, including a reason and source location for later review.</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Information describing where a record came from and how it was processed.</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>A summary artifact that records input files, record counts, pipeline version, and output integrity hashes.</td>
+</tr>
+<tr>
+<td>Idempotence</td>
+<td>The property that processing the same unchanged input repeatedly produces the same intended state or output.</td>
+</tr>
+<tr>
+<td>Data quality</td>
+<td>The degree to which data is complete, valid, consistent, unique, timely, and traceable enough for its intended use.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This list is your pocket dictionary for the class. You do not need to memorize every word on day one.</div>
+ 
+</div></div></div><div class="cr-box cr-box-learn"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Instruction</span><h3>Instruction</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the teaching core. One major concept (or a tight group). Read carefully.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Use What this means under dense blocks.</div>
+</div><div class="cr-prose-block"><p>A document-ingestion pipeline is a trust boundary. Files arriving from users, exports, APIs, scanners, or automation should not be assumed to be valid merely because they can be opened. A useful pipeline separates parsing from acceptance. Parsing answers whether a sequence of bytes can become a record. Structural validation checks field names and types. Semantic validation checks whether values are usable, such as whether a body is nonempty and whether an update time includes a timezone. Normalization then creates a canonical form. In this lesson, text is converted to Unicode NFC and repeated whitespace is collapsed. Tags are normalized, deduplicated, and sorted. These choices must be documented because excessive normalization can destroy meaningful distinctions.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Home Assistant watches sensors and runs if-this-then-that rules for your house.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Quality decisions should be observable. Silently dropping a malformed record makes later reconciliation difficult, while silently repairing unknown values can create facts that were never present in the source. A quarantine stream is safer: it records the source file, line number, and rejection reason without mixing the record into accepted data. Operators can then measure recurring failures and decide whether to fix a producer, update a contract, or perform a reviewed correction.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Quality decisions should be observable.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Identity and content are related but different. A deterministic document identifier can be derived from a stable source identifier, allowing the logical document to retain its identity when its text changes. A separate content hash represents the normalized body and changes when that body changes. Comparing content hashes detects copied content even when two producers use different source identifiers. Cryptographic hashes do not prove that content is truthful, and a hash is not a substitute for access control or a digital signature. It is an integrity and comparison tool.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Identity and content are related but different.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Reproducibility requires deterministic serialization. Object keys should have a stable order, tags should be sorted, and volatile values such as the current processing time should not be inserted into content-addressed outputs unless they are deliberately excluded from reproducibility checks. A manifest provides a compact control record: which inputs were observed, how many records were examined, how many were accepted or quarantined, which pipeline version ran, and what hashes represent the outputs. Downstream systems should consume accepted data only after count, schema, and hash checks pass.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Reproducibility requires deterministic serialization.</div>
+ 
+</div></div><div class="cr-prose-block"><p>Data quality is contextual. Completeness asks whether required information exists. Validity asks whether values follow their contract. Consistency asks whether equivalent concepts use compatible forms. Uniqueness asks whether logical or content duplicates are controlled. Timeliness asks whether the data is fresh enough for its use. Provenance asks whether operators can trace an output back to a source. A pipeline should reject only according to explicit policy, preserve enough evidence to diagnose failures, and avoid exposing sensitive source data in logs. Production implementations also need limits for record size, decompression, parsing time, and total input volume so hostile or accidental oversized inputs cannot exhaust the host.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This connects a real folder on your computer into the container so data can stay.</div>
+ 
+</div></div></div><div class="cr-box cr-box-diagram"><div class="cr-box-head"><span class="cr-chip cr-chip-map">Map</span><h3>Architecture</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> This is the map of the system. Know which box does which job before you click around.</div>
+ 
+</div><h3>pattern</h3>
+<p>Validate, normalize, classify, serialize, and attest</p>
+<h3>data_flow</h3>
+<p>JSONL input files -&gt; line-oriented parser -&gt; structural and semantic validation -&gt; Unicode and whitespace normalization -&gt; identity and content hashing -&gt; accepted or quarantine stream -&gt; deterministic manifest</p>
+<h3>stages</h3>
+<p>Discovery reads only files matching the declared input pattern.<br />
+Parsing treats each JSONL line as an independent record.<br />
+Validation checks required fields, field types, nonempty text, and timezone-aware timestamps.<br />
+Normalization produces canonical text, UTC timestamps, and sorted unique tags.<br />
+Identity assigns a stable document ID from source_id and a separate hash from normalized body content.<br />
+Classification sends valid unique records to accepted output and failures to quarantine.<br />
+Serialization uses sorted JSON keys and consistent separators.<br />
+Manifest generation records counts, input names, pipeline version, and output hashes.</p>
+<h3>artifacts</h3>
+<h3>inputs</h3>
+<p>/opt/lab-classroom/class100/input/*.jsonl</p>
+<h3>pipeline</h3>
+<p>/opt/lab-classroom/class100/ingest.py</p>
+<h3>accepted</h3>
+<p>/opt/lab-classroom/class100/output/accepted.jsonl</p>
+<h3>quarantine</h3>
+<p>/opt/lab-classroom/class100/output/quarantine.jsonl</p>
+<h3>manifest</h3>
+<p>/opt/lab-classroom/class100/output/manifest.json</p>
+<h3>trust_boundaries</h3>
+<p>All source records are untrusted until validation completes.<br />
+Quarantined records are evidence for review, not approved downstream data.<br />
+The manifest describes pipeline output integrity but does not prove source authenticity.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Required reading</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>RFC 8259, The JavaScript Object Notation Data Interchange Format: https://www.rfc-editor.org/rfc/rfc8259</li>
+<li>Unicode Standard Annex #15, Unicode Normalization Forms: https://unicode.org/reports/tr15/</li>
+<li>Python json module documentation: https://docs.python.org/3/library/json.html</li>
+<li>Python hashlib module documentation: https://docs.python.org/3/library/hashlib.html</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - RFC 8259, The JavaScript Object Notation Data Interchange Format: https://www.rfc-editor.org/rfc/rfc8259
+- Unicode Standard Annex #15, Unicode Normalizatio…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>References</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>RFC 8259, The JavaScript Object Notation Data Interchange Format: https://www.rfc-editor.org/rfc/rfc8259</li>
+<li>Unicode Standard Annex #15, Unicode Normalization Forms: https://unicode.org/reports/tr15/</li>
+<li>Python Standard Library, json: https://docs.python.org/3/library/json.html</li>
+<li>Python Standard Library, hashlib: https://docs.python.org/3/library/hashlib.html</li>
+<li>Python Standard Library, datetime: https://docs.python.org/3/library/datetime.html</li>
+<li>NIST Secure Software Development Framework, SP 800-218: https://csrc.nist.gov/pubs/sp/800/218/final</li>
+<li>W3C PROV-O, The PROV Ontology: https://www.w3.org/TR/prov-o/</li>
+<li>OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - RFC 8259, The JavaScript Object Notation Data Interchange Format: https://www.rfc-editor.org/rfc/rfc8259
+- Unicode Standard Annex #15, Unicode Normalizatio…</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="/classroom/modules/17-local-ai/">← Module hub</a><a href="lesson.html">Lesson →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>

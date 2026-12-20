@@ -1,5 +1,23 @@
 {
   "classes": {
+    "100": {
+      "redirect": "17-local-ai/topics/09-document-ingestion-and-data-quality/lesson.html"
+    },
+    "101": {
+      "redirect": "17-local-ai/topics/10-local-ai-evaluations-and-benchmarks/lesson.html"
+    },
+    "102": {
+      "redirect": "17-local-ai/topics/11-agent-frameworks-and-tool-use/lesson.html"
+    },
+    "103": {
+      "redirect": "17-local-ai/topics/12-long-term-memory-systems/lesson.html"
+    },
+    "104": {
+      "redirect": "17-local-ai/topics/13-mcp-tool-permissions-and-agent-safety/lesson.html"
+    },
+    "105": {
+      "redirect": "17-local-ai/topics/14-self-hosted-voice-assistants/lesson.html"
+    },
     "16": {
       "redirect": "06-linux-foundations/topics/01-linux-filesystem-and-navigation/lesson.html",
       "title": "Linux Filesystem and Navigation"
@@ -247,5 +265,5 @@
       "redirect": "17-local-ai/topics/08-embeddings-and-vector-databases/lesson.html"
     }
   },
-  "updated_at": "2026-12-19T10:40:23Z"
+  "updated_at": "2026-12-20T08:44:23Z"
 }

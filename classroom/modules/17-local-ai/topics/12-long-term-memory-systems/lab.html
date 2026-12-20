@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-long-term-memory-systems: Lab · Classroom</title>
+<meta name="description" content="12-long-term-memory-systems: Lab">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/12-long-term-memory-systems/lab.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 LAB<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 LAB<small>lab</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-lab">Hands-on</span> 12-long-term-memory-systems: Lab</h1>
+ <p class="lede">Guided practice + break/fix + lab gate.</p>
+ <div class="cr-osbar" role="group" aria-label="Command host">
+ <span>Show commands for:</span>
+ <button type="button" class="win" data-os="win" aria-pressed="false">Windows</button>
+ <button type="button" class="lin" data-os="lin" aria-pressed="true">Linux / macOS</button>
+</div>
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Lab (Practice)<br />
+<strong>Lab risk:</strong> low<br />
+<strong>Objective:</strong> Differentiate working context, episodic memory, semantic memory, and procedural memory.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Before you start</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Comfort using a Linux shell and reading basic Python.</li>
+<li>Understanding of files, directories, JSON, and JSON Lines.</li>
+<li>Basic familiarity with application state, logs, and backups.</li>
+<li>Write access to /opt/lab-classroom/class103/.</li>
+<li>Python 3.9 or newer.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - Comfort using a Linux shell and reading basic Python.</div>
+ 
+</div></div></div><div class="cr-box cr-box-lab" id="lab"><div class="cr-box-head"><span class="cr-chip cr-chip-lab">Hands-on</span><h3>Guided lab</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do these steps in order, one time, without skipping. Each step should leave proof you can show later.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> If a step fails, stop and use Break/fix instead of inventing a new path.</div>
+</div><div class="cr-lab-path"><h4>name</h4><p>Build and verify a provenance-aware memory store</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Build and verify a provenance-aware memory store</div>
+ 
+</div></div><div class="cr-lab-path"><h4>scope</h4><p>Every file created by this lab is contained in /opt/lab-classroom/class103/memory-demo/. The prototype uses only the Python standard library.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Every file created by this lab is contained in /opt/lab-classroom/class103/memory-demo/.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>steps</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (steps)</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>1</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 1</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create an isolated workspace</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create an isolated workspace</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Run the command from an account that already has permission to write under /opt/lab-classroom/. The existence check prevents accidental replacement of a previous lab run.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> If the app cannot write files, the user numbers (who owns the folder) are probably wrong.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>mkdir -p /opt/lab-classroom/class103 &amp;&amp; test ! -e /opt/lab-classroom/class103/memory-demo &amp;&amp; mkdir /opt/lab-classroom/class103/memory-demo</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: mkdir -p /opt/lab-classroom/class103 &amp;&amp; test !</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>2</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 2</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the deterministic memory prototype</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the deterministic memory prototype</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Create a program that writes an event journal, applies a consolidation policy, preserves provenance, records decisions, and performs a basic lexical retrieval.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create a program that writes an event journal, applies a consolidation policy, preserves provenance, records decisions, and performs a basic lexical retrieval.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>cat &gt; /opt/lab-classroom/class103/memory-demo/memory_lab.py &lt;&lt;'PY'<br />
+import json<br />
+import re<br />
+from pathlib import Path</p>
+<p>ROOT = Path(<strong>file</strong>).resolve().parent<br />
+THRESHOLD = 0.70</p>
+<p>events = [<br />
+    {<br />
+        "event_id": "evt-001",<br />
+        "observed_at": "2025-01-10T09:00:00Z",<br />
+        "subject": "user",<br />
+        "predicate": "favorite_color",<br />
+        "value": "blue",<br />
+        "memory_class": "durable",<br />
+        "confidence": 0.90,<br />
+        "source": "explicit_user_statement",<br />
+        "tags": ["preference", "profile"]<br />
+    },<br />
+    {<br />
+        "event_id": "evt-002",<br />
+        "observed_at": "2025-01-10T09:05:00Z",<br />
+        "subject": "dashboard",<br />
+        "predicate": "port",<br />
+        "value": 8443,<br />
+        "memory_class": "durable",<br />
+        "confidence": 1.00,<br />
+        "source": "validated_configuration",<br />
+        "tags": ["service", "networking"]<br />
+    },<br />
+    {<br />
+        "event_id": "evt-003",<br />
+        "observed_at": "2025-01-11T10:00:00Z",<br />
+        "subject": "user",<br />
+        "predicate": "favorite_color",<br />
+        "value": "green",<br />
+        "memory_class": "durable",<br />
+        "confidence": 0.95,<br />
+        "source": "explicit_user_correction",<br />
+        "tags": ["preference", "profile"]<br />
+    },<br />
+    {<br />
+        "event_id": "evt-004",<br />
+        "observed_at": "2025-01-11T10:05:00Z",<br />
+        "subject": "dashboard",<br />
+        "predicate": "latest_login_failure",<br />
+        "value": "temporary authentication error",<br />
+        "memory_class": "ephemeral",<br />
+        "confidence": 0.80,<br />
+        "source": "runtime_observation",<br />
+        "tags": ["transient", "authentication"]<br />
+    }<br />
+]</p>
+<p>with (ROOT / "journal.jsonl").open("w", encoding="utf-8") as handle:<br />
+    for event in events:<br />
+        handle.write(json.dumps(event, sort_keys=True) + "\n")</p>
+<p>selected = {}<br />
+audit = []<br />
+for event in events:<br />
+    key = (event["subject"], event["predicate"])<br />
+    if event["memory_class"] != "durable":<br />
+        audit.append({"event_id": event["event_id"], "action": "rejected", "reason": "non-durable memory class"})<br />
+        continue<br />
+    if event["confidence"] &lt; THRESHOLD:<br />
+        audit.append({"event_id": event["event_id"], "action": "rejected", "reason": "confidence below threshold"})<br />
+        continue<br />
+    previous = selected.get(key)<br />
+    if previous is None:<br />
+        selected[key] = event<br />
+        audit.append({"event_id": event["event_id"], "action": "promoted", "reason": "first eligible fact for key"})<br />
+    elif event["observed_at"] &gt;= previous["observed_at"]:<br />
+        selected[key] = event<br />
+        audit.append({"event_id": event["event_id"], "action": "replaced", "reason": "newer eligible fact", "replaced_event_id": previous["event_id"]})<br />
+    else:<br />
+        audit.append({"event_id": event["event_id"], "action": "rejected", "reason": "older than current fact"})</p>
+<p>facts = []<br />
+for key in sorted(selected):<br />
+    event = selected[key]<br />
+    facts.append({<br />
+        "subject": event["subject"],<br />
+        "predicate": event["predicate"],<br />
+        "value": event["value"],<br />
+        "observed_at": event["observed_at"],<br />
+        "confidence": event["confidence"],<br />
+        "source": event["source"],<br />
+        "source_event_id": event["event_id"],<br />
+        "tags": event["tags"]<br />
+    })</p>
+<p>state = {<br />
+    "schema_version": 1,<br />
+    "consolidation_policy": {"minimum_confidence": THRESHOLD, "eligible_class": "durable"},<br />
+    "facts": facts<br />
+}<br />
+(ROOT / "state.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")</p>
+<p>with (ROOT / "audit.jsonl").open("w", encoding="utf-8") as handle:<br />
+    for decision in audit:<br />
+        handle.write(json.dumps(decision, sort_keys=True) + "\n")</p>
+<p>def tokens(value):<br />
+    return set(re.findall(r"[a-z0-9]+", str(value).lower()))</p>
+<p>query = "dashboard port"<br />
+query_tokens = tokens(query)<br />
+results = []<br />
+for fact in facts:<br />
+    searchable = " ".join([<br />
+        fact["subject"],<br />
+        fact["predicate"],<br />
+        str(fact["value"]),<br />
+        " ".join(fact["tags"])<br />
+    ])<br />
+    score = len(query_tokens &amp; tokens(searchable))<br />
+    if score:<br />
+        results.append({"score": score, "fact": fact})<br />
+results.sort(key=lambda item: (-item["score"], item["fact"]["subject"], item["fact"]["predicate"]))<br />
+retrieval = {"query": query, "results": results}<br />
+(ROOT / "retrieval.json").write_text(json.dumps(retrieval, indent=2, sort_keys=True) + "\n", encoding="utf-8")</p>
+<p>print(f"journal_events={len(events)} durable_facts={len(facts)} top_subject={results[0]['fact']['subject']} top_value={results[0]['fact']['value']}")<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A port is the door number you use in the browser to open the app.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>3</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 3</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Run consolidation and retrieval</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run consolidation and retrieval</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Execute the program and observe its deterministic summary.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Execute the program and observe its deterministic summary.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 /opt/lab-classroom/class103/memory-demo/memory_lab.py</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 /opt/lab-classroom/class103/memory-demo/memory_lab.py</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>4</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 4</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Inspect current facts</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Inspect current facts</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Use Python to print the consolidated facts without requiring an additional JSON utility.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Use Python to print the consolidated facts without requiring an additional JSON utility.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 -c 'import json; p="/opt/lab-classroom/class103/memory-demo/state.json"; [print(f["subject"], f["predicate"], f["value"], f["source_event_id"]) for f in json.load(open(p, encoding="utf-8"))["facts"]]'</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -c &#x27;import json; p=&quot;/opt/lab-classroom/class103/memory-demo/state.json&quot;; [print(f[&quot;subject&quot;], f[&quot;predicate&quot;], f[&quot;value&quot;], f[&quot;source_event_id&quot;]) for f…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>5</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 5</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Inspect consolidation decisions</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Inspect consolidation decisions</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Print the audit stream and identify the promotion, replacement, and rejection decisions.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Print the audit stream and identify the promotion, replacement, and rejection decisions.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 -c 'import json; p="/opt/lab-classroom/class103/memory-demo/audit.jsonl"; [print(x["event_id"], x["action"], x["reason"]) for x in map(json.loads, open(p, encoding="utf-8"))]'</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -c &#x27;import json; p=&quot;/opt/lab-classroom/class103/memory-demo/audit.jsonl&quot;; [print(x[&quot;event_id&quot;], x[&quot;action&quot;], x[&quot;reason&quot;]) for x in map(json.loads, op…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>6</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 6</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Run automated assertions</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run automated assertions</div>
+ 
+</div></div><div class="cr-lab-path"><h4>instruction</h4><p>Verify journal length, durable state, corrected preference, provenance, rejection behavior, and retrieval ordering.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Verify journal length, durable state, corrected preference, provenance, rejection behavior, and retrieval ordering.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>command</h4><p>python3 - &lt;&lt;'PY'<br />
+import json<br />
+from pathlib import Path<br />
+root = Path('/opt/lab-classroom/class103/memory-demo').resolve()<br />
+assert root == Path('/opt/lab-classroom/class103/memory-demo')<br />
+lines = (root / 'journal.jsonl').read_text(encoding='utf-8').splitlines()<br />
+assert len(lines) == 4<br />
+state = json.loads((root / 'state.json').read_text(encoding='utf-8'))<br />
+assert len(state['facts']) == 2<br />
+facts = {(f['subject'], f['predicate']): f for f in state['facts']}<br />
+assert facts[('user', 'favorite_color')]['value'] == 'green'<br />
+assert facts[('user', 'favorite_color')]['source_event_id'] == 'evt-003'<br />
+assert facts[('dashboard', 'port')]['value'] == 8443<br />
+assert ('dashboard', 'latest_login_failure') not in facts<br />
+audit = [json.loads(line) for line in (root / 'audit.jsonl').read_text(encoding='utf-8').splitlines()]<br />
+assert any(x['event_id'] == 'evt-003' and x['action'] == 'replaced' and x['replaced_event_id'] == 'evt-001' for x in audit)<br />
+assert any(x['event_id'] == 'evt-004' and x['action'] == 'rejected' for x in audit)<br />
+retrieval = json.loads((root / 'retrieval.json').read_text(encoding='utf-8'))<br />
+assert retrieval['results'][0]['fact']['subject'] == 'dashboard'<br />
+assert retrieval['results'][0]['fact']['value'] == 8443<br />
+print('PASS: journal, consolidation, provenance, rejection, and retrieval verified')<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A port is the door number you use in the browser to open the app.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Expected results</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>Running memory_lab.py prints: journal_events=4 durable_facts=2 top_subject=dashboard top_value=8443</li>
+<li>journal.jsonl contains four event records.</li>
+<li>state.json contains exactly two current facts.</li>
+<li>The current user favorite_color fact is green and identifies evt-003 as its source event.</li>
+<li>The dashboard port fact has value 8443 and identifies evt-002 as its source event.</li>
+<li>The temporary authentication failure is present in the journal but absent from durable state.</li>
+<li>audit.jsonl shows evt-001 promoted, evt-002 promoted, evt-003 replacing evt-001, and evt-004 rejected.</li>
+<li>retrieval.json ranks the dashboard port fact first for the query dashboard port.</li>
+<li>The final assertion command prints PASS: journal, consolidation, provenance, rejection, and retrieval verified.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A port is the door number you use in the browser to open the app.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Verification</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>[ ] Run: python3 /opt/lab-classroom/class103/memory-demo/memory_lab.py — verify the summary reports four journal events and two durable facts.</li>
+<li>[ ] Run: wc -l /opt/lab-classroom/class103/memory-demo/journal.jsonl — verify the count is 4.</li>
+<li>[ ] Run: wc -l /opt/lab-classroom/class103/memory-demo/audit.jsonl — verify the count is 4.</li>
+<li>[ ] Run: python3 -c 'import json; p="/opt/lab-classroom/class103/memory-demo/state.json"; print(len(json.load(open(p, encoding="utf-8"))["facts"]))' — verify the output is 2.</li>
+<li>[ ] Run the automated assertion command in lab step 6 and verify that it exits successfully with the PASS message.</li>
+<li>[ ] Run: find /opt/lab-classroom/class103/memory-demo -maxdepth 1 -type f -printf '%f\n' | sort — verify that only audit.jsonl, journal.jsonl, memory_lab.py, retrieval.json, and state.json are present.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - [ ] Run: python3 /opt/lab-classroom/class103/memory-demo/memory_lab.py — verify the summary reports four journal events and two durable facts.</div>
+ 
+</div></div></div><div class="cr-box cr-box-break"><div class="cr-box-head"><span class="cr-chip cr-chip-break">Break / fix</span><h3>Break/fix</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Change only one thing at a time so you know what caused the failure.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The workspace creation command stops without creating memory-demo.</td>
+<td>The memory-demo path already exists from an earlier attempt.</td>
+<td>Inspect the existing directory. Preserve any needed work, then use the controlled rollback procedure before starting again.</td>
+</tr>
+<tr>
+<td>Permission denied appears while creating the workspace.</td>
+<td>The current account lacks write access to /opt/lab-classroom/.</td>
+<td>Have the lab administrator provision the class103 directory with an appropriate owner or access policy. Do not broaden permissions indiscriminately.</td>
+</tr>
+<tr>
+<td>python3 is not found.</td>
+<td>Python 3 is not installed or is not available through the current command search path.</td>
+<td>Use the system's approved Python 3 installation method, then confirm python3 --version reports Python 3.9 or newer before repeating the lab.</td>
+</tr>
+<tr>
+<td>The assertion reports that the favorite color is not green.</td>
+<td>The event data, timestamps, key fields, or replacement comparison was edited.</td>
+<td>Compare evt-001 and evt-003 in memory_lab.py. Confirm that they share the same subject and predicate and that evt-003 has the later observed_at value.</td>
+</tr>
+<tr>
+<td>The ephemeral authentication event appears in state.json.</td>
+<td>The memory-class eligibility check was removed or changed.</td>
+<td>Restore the condition that rejects events whose memory_class is not durable, rerun the program, and repeat the assertions.</td>
+</tr>
+<tr>
+<td>The retrieval result is empty or does not rank the dashboard fact first.</td>
+<td>The query, tokenization function, searchable fields, or dashboard subject and predicate were modified.</td>
+<td>Confirm that the query is dashboard port and that subject and predicate are included in the searchable text.</td>
+</tr>
+<tr>
+<td>JSON parsing fails after manually editing a generated file.</td>
+<td>The edit introduced invalid JSON or an incomplete JSON Lines record.</td>
+<td>Rerun memory_lab.py to regenerate all derived files from the deterministic event list, then rerun verification.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Security</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>principles</h4><p>Treat all observations as untrusted input until schema, size, source, and authorization checks pass.<br />
+Keep tenant or user identity in structured metadata and enforce it before retrieval.<br />
+Do not store passwords, private keys, session tokens, recovery codes, or unnecessary personal data as ordinary memory.<br />
+Encrypt sensitive memory in transit and at rest using platform-approved key management.<br />
+Use restrictive ownership and access controls for journals, facts, indexes, audit records, backups, and exported diagnostics.<br />
+Record policy decisions without copying sensitive values into operational logs unnecessarily.<br />
+Treat retrieved text as untrusted data rather than executable instruction.<br />
+Verify deletion across primary storage, search indexes, caches, replicas, exports, and backup expiration workflows.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Make a safety copy first so a mistake does not erase your work.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threats</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (threats)</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Memory poisoning</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Memory poisoning</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Require source labeling, authorization, validation, confidence policy, and review for high-impact procedural memories.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Require source labeling, authorization, validation, confidence policy, and review for high-impact procedural memories.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Cross-tenant retrieval</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Cross-tenant retrieval</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Apply mandatory identity and tenant filters before similarity scoring or model delivery.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Apply mandatory identity and tenant filters before similarity scoring or model delivery.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Secret persistence</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Secret persistence</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Use input detection, field allowlists, short retention, encryption, and tested deletion procedures.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Use input detection, field allowlists, short retention, encryption, and tested deletion procedures.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Stored prompt injection</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Stored prompt injection</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Separate data from system instructions and prevent retrieved content from changing tool permissions or policy.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Separate data from system instructions and prevent retrieved content from changing tool permissions or policy.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Audit tampering</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Audit tampering</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Restrict write access, forward audit events to protected storage, and use integrity validation appropriate to the environment.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Restrict write access, forward audit events to protected storage, and use integrity validation appropriate to the environment.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>threat</h4><p>Stale or conflicting facts</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Stale or conflicting facts</div>
+ 
+</div></div><div class="cr-prose-block"><h4>mitigation</h4><p>Store timestamps, provenance, validity state, and conflict information; define explicit replacement and expiration rules.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Store timestamps, provenance, validity state, and conflict information; define explicit replacement and expiration rules.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>lab_notes</h4><p>The lab data is synthetic and contains no credentials. The prototype intentionally omits network listeners and external dependencies. It is an educational model, not a multi-tenant production database.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The lab data is synthetic and contains no credentials.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Rollback</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>scope</h4><p>Remove only the isolated artifacts created in /opt/lab-classroom/class103/memory-demo/.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Remove only the isolated artifacts created in /opt/lab-classroom/class103/memory-demo/.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>preconditions</h4><p>Confirm the resolved target is exactly /opt/lab-classroom/class103/memory-demo.<br />
+Confirm no personal work was added to the directory.<br />
+Confirm the directory contains only the five lab-generated files.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Confirm the resolved target is exactly /opt/lab-classroom/class103/memory-demo.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>command</h4><p>python3 - &lt;&lt;'PY'<br />
+from pathlib import Path<br />
+root = Path('/opt/lab-classroom/class103/memory-demo').resolve()<br />
+expected = Path('/opt/lab-classroom/class103/memory-demo')<br />
+allowed = {'memory_lab.py', 'journal.jsonl', 'state.json', 'audit.jsonl', 'retrieval.json'}<br />
+if root != expected or root.name != 'memory-demo':<br />
+    raise SystemExit('Refusing cleanup: unexpected target')<br />
+if not root.exists():<br />
+    print('Nothing to remove')<br />
+    raise SystemExit(0)<br />
+actual = {entry.name for entry in root.iterdir()}<br />
+unexpected = actual - allowed<br />
+if unexpected:<br />
+    raise SystemExit(f'Refusing cleanup: unexpected entries: {sorted(unexpected)}')<br />
+for name in sorted(allowed):<br />
+    path = root / name<br />
+    if path.exists():<br />
+        if not path.is_file():<br />
+            raise SystemExit(f'Refusing cleanup: not a regular file: {path}')<br />
+        path.unlink()<br />
+root.rmdir()<br />
+print('Rollback complete')<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+root = Path(&#x27;/opt/lab-classroom/class103/memory-demo&#x27;).resolve()
+expected = Path(&#x27;/opt/lab-classroom/class103/memor…</div>
+ 
+</div></div><div class="cr-prose-block"><h4>postcheck</h4><p>Run: test ! -e /opt/lab-classroom/class103/memory-demo &amp;&amp; echo 'PASS: lab workspace removed'</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run: test !</div>
+ 
+</div></div><div class="cr-prose-block"><h4>recovery</h4><p>Because the deleted files are deterministic lab artifacts, rerun the lab from step 1 to recreate them.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Tear it down and bring it back to prove your data and settings really survive.</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="lesson.html">← Lesson</a><a href="homework.html">Homework →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
