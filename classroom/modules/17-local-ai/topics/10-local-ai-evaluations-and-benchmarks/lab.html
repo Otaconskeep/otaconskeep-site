@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-local-ai-evaluations-and-benchmarks: Lab · Classroom</title>
+<meta name="description" content="10-local-ai-evaluations-and-benchmarks: Lab">
+<link rel="canonical" href="https://otaconskeep.github.io/classroom/modules/17-local-ai/topics/10-local-ai-evaluations-and-benchmarks/lab.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/classroom/classroom.css?v=20260922b">
+</head>
+<body>
+
+<div class="filebar">
+ <div class="wrap">
+ <span>CLASSROOM // HOMELAB ACADEMY</span>
+ <span>M17 LAB<span class="blink"></span></span>
+ </div>
+</div>
+
+<nav class="topnav">
+ <div class="wrap">
+ <a class="brand" href="/">Otaconskeep</a>
+ <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+ <div class="navlinks">
+ <a href="/">Home</a>
+ <a href="/otacon/">Otacon</a>
+ <a href="/keepdesk/">Keep Desk</a>
+ <a href="/keeproute/">KeepRoute</a>
+ <a href="/expansion/">Expansion</a>
+ <a href="/ai9/">AI9</a>
+ <a href="/classroom/" aria-current="page">Classroom</a>
+ <a href="/engineering/">Engineering</a>
+ <a href="/faq/">FAQ</a>
+ <a href="/about/">About</a>
+ <a href="https://github.com/Otaconskeep" target="_blank" rel="noopener">GitHub</a>
+ <a class="discord" href="https://discord.gg/cZDeqECzX" target="_blank" rel="noopener">Discord</a>
+ </div>
+ </div>
+</nav>
+<nav class="cr-subnav" aria-label="Classroom">
+ <div class="wrap">
+ <a href="/classroom/">Academy</a>
+ <a href="/classroom/modules/00-pick-your-lab/">Build your own lab</a>
+ <a href="/classroom/modules/">Modules</a>
+ <a href="/classroom/methodology.html">Method</a>
+ <a href="/classroom/syllabus.html">Syllabus</a>
+ <a href="/classroom/workbook.html">Workbook</a>
+ <a href="/classroom/final-exam.html">Capstone</a>
+ <a href="/classroom/references/">References</a>
+ <a href="/classroom/glossary.html">Glossary</a>
+ </div>
+</nav>
+
+<div class="wrap">
+ <section class="hero flush">
+ <div class="stamp">M17 LAB<small>lab</small></div>
+ <p class="eyebrow" style="margin-top:18px;">Homelab Academy / Modules</p>
+ <h1 class="display" style="font-size:clamp(1.6rem,4.5vw,2.5rem);"><span class="cr-chip cr-chip-lab">Hands-on</span> 10-local-ai-evaluations-and-benchmarks: Lab</h1>
+ <p class="lede">Guided practice + break/fix + lab gate.</p>
+ <div class="cr-osbar" role="group" aria-label="Command host">
+ <span>Show commands for:</span>
+ <button type="button" class="win" data-os="win" aria-pressed="false">Windows</button>
+ <button type="button" class="lin" data-os="lin" aria-pressed="true">Linux / macOS</button>
+</div>
+ </section>
+</div>
+<div class="wrap">
+ 
+ <div class="cr-box"><h3>Overview</h3><p><strong>Module:</strong> Local AI<br />
+<strong>Activity type:</strong> Lab (Practice)<br />
+<strong>Lab risk:</strong> low<br />
+<strong>Objective:</strong> Explain the difference between a correctness evaluation and a performance benchmark.</p></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Before you start</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>A Linux host with Python 3.10 or newer.</li>
+<li>Permission to create and remove /opt/lab-classroom/class101/.</li>
+<li>A local OpenAI-compatible HTTP API listening on 127.0.0.1 or ::1.</li>
+<li>A model already loaded by that local API.</li>
+<li>Basic familiarity with JSON, shell commands, and HTTP endpoints.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box cr-box-lab" id="lab"><div class="cr-box-head"><span class="cr-chip cr-chip-lab">Hands-on</span><h3>Guided lab</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do these steps in order, one time, without skipping. Each step should leave proof you can show later.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> If a step fails, stop and use Break/fix instead of inventing a new path.</div>
+</div><div class="cr-lab-path"><h4>workspace</h4><p>/opt/lab-classroom/class101/</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: /opt/lab-classroom/class101/</div>
+ 
+</div></div><div class="cr-lab-path"><h4>steps</h4><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Do this carefully, then check that it worked before moving on. (steps)</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>1</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 1</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Create the isolated workspace and readable test cases</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Create the isolated workspace and readable test cases</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The single-quoted heredoc writes JSON literally, so shell expansion and dense escaped shell quoting are avoided. The first case deliberately includes leading and trailing spaces. The second case provides a simple control value.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The single-quoted heredoc writes JSON literally, so shell expansion and dense escaped shell quoting are avoided.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>mkdir -p /opt/lab-classroom/class101/evidence<br />
+cat &gt; /opt/lab-classroom/class101/cases.json &lt;&lt;'JSON'<br />
+[<br />
+  {<br />
+    "id": "preserve-surrounding-space",<br />
+    "prompt": "Reply with the word alpha surrounded by exactly one leading and one trailing space.",<br />
+    "expected_exact": " alpha "<br />
+  },<br />
+  {<br />
+    "id": "lowercase-beta",<br />
+    "prompt": "Reply with exactly: beta",<br />
+    "expected_exact": "beta"<br />
+  }<br />
+]<br />
+JSON</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: mkdir -p /opt/lab-classroom/class101/evidence
+cat &gt; /opt/lab-classroom/class101/cases.json &lt;&lt;&#x27;JSON&#x27;
+[
+  {
+    &quot;id&quot;: &quot;preserve-surrounding-space&quot;,
+    &quot;prompt…</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>2</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 2</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Install the evaluation runner</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Install the evaluation runner</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>The runner is organized into small functions. The first block validates paths, URLs, and model identifiers. The second block performs bounded HTTP requests with redirects disabled. The third block checks the model inventory before timing. The final block times chat requests and appends evidence. Comments in the file mark these responsibilities.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: The runner is organized into small functions.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cat &gt; /opt/lab-classroom/class101/eval_runner.py &lt;&lt;'PY'</p>
+<h1>!/usr/bin/env python3</h1>
+<p>import argparse<br />
+import datetime as dt<br />
+import json<br />
+import os<br />
+import pathlib<br />
+import time<br />
+import urllib.error<br />
+import urllib.parse<br />
+import urllib.request<br />
+import uuid</p>
+<p>ROOT = pathlib.Path('/opt/lab-classroom/class101').resolve()<br />
+MAX_RESPONSE_BYTES = 1024 * 1024<br />
+SENTINELS = {'model_id_here', 'your-model', 'your_model', 'replace-me', 'changeme'}</p>
+<h1>Block 1: validate every operator-controlled value before network or file work.</h1>
+<p>def confined_path(value):<br />
+    path = pathlib.Path(value).resolve(strict=False)<br />
+    try:<br />
+        path.relative_to(ROOT)<br />
+    except ValueError as exc:<br />
+        raise ValueError(f'path is outside {ROOT}: {value}') from exc<br />
+    return path</p>
+<p>def validate_model(model):<br />
+    if not model or model.strip() != model or model.lower() in SENTINELS:<br />
+        raise ValueError('model id is empty, padded, or a forbidden sentinel value')<br />
+    return model</p>
+<p>def validate_endpoint(value):<br />
+    parsed = urllib.parse.urlparse(value)<br />
+    if parsed.scheme != 'http':<br />
+        raise ValueError('endpoint scheme must be http')<br />
+    if parsed.hostname not in {'127.0.0.1', '::1'}:<br />
+        raise ValueError('endpoint must use literal 127.0.0.1 or ::1')<br />
+    if parsed.username is not None or parsed.password is not None:<br />
+        raise ValueError('endpoint credentials are not allowed')<br />
+    if parsed.port is None:<br />
+        raise ValueError('endpoint must include an explicit port')<br />
+    if parsed.query or parsed.fragment or parsed.params:<br />
+        raise ValueError('endpoint query, parameters, and fragment are not allowed')<br />
+    if parsed.path.rstrip('/') != '/v1':<br />
+        raise ValueError('endpoint path must be /v1')<br />
+    return value.rstrip('/')</p>
+<h1>Block 2: refuse redirects and cap every response before JSON parsing.</h1>
+<p>class NoRedirect(urllib.request.HTTPRedirectHandler):<br />
+    def redirect_request(self, req, fp, code, msg, headers, newurl):<br />
+        return None</p>
+<p>OPENER = urllib.request.build_opener(NoRedirect)</p>
+<p>def request_json(url, method='GET', payload=None, timeout=30):<br />
+    body = None if payload is None else json.dumps(payload).encode('utf-8')<br />
+    headers = {'Accept': 'application/json'}<br />
+    if body is not None:<br />
+        headers['Content-Type'] = 'application/json'<br />
+    request = urllib.request.Request(url, data=body, headers=headers, method=method)<br />
+    with OPENER.open(request, timeout=timeout) as response:<br />
+        declared = response.headers.get('Content-Length')<br />
+        if declared is not None and int(declared) &gt; MAX_RESPONSE_BYTES:<br />
+            raise ValueError('response Content-Length exceeds limit')<br />
+        raw = response.read(MAX_RESPONSE_BYTES + 1)<br />
+        if len(raw) &gt; MAX_RESPONSE_BYTES:<br />
+            raise ValueError('response body exceeds limit')<br />
+    return json.loads(raw.decode('utf-8'))</p>
+<h1>Block 3: inventory preflight occurs before any timed completion request.</h1>
+<p>def model_preflight(endpoint, model):<br />
+    inventory = request_json(endpoint + '/models')<br />
+    entries = inventory.get('data')<br />
+    if not isinstance(entries, list):<br />
+        raise ValueError('models response does not contain a data array')<br />
+    ids = {item.get('id') for item in entries if isinstance(item, dict)}<br />
+    if model not in ids:<br />
+        raise ValueError(f'model is not present in loopback inventory: {model}')</p>
+<p>def nullable_count(usage, key):<br />
+    if not isinstance(usage, dict):<br />
+        return None<br />
+    value = usage.get(key)<br />
+    return value if isinstance(value, int) and not isinstance(value, bool) and value &gt;= 0 else None</p>
+<p>def append_record(path, record):<br />
+    path.parent.mkdir(parents=True, exist_ok=True)<br />
+    flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND<br />
+    if hasattr(os, 'O_NOFOLLOW'):<br />
+        flags |= os.O_NOFOLLOW<br />
+    descriptor = os.open(path, flags, 0o600)<br />
+    with os.fdopen(descriptor, 'a', encoding='utf-8') as handle:<br />
+        handle.write(json.dumps(record, ensure_ascii=False, separators=(',', ':')) + '\n')<br />
+        handle.flush()<br />
+        os.fsync(handle.fileno())</p>
+<h1>Block 4: time only chat work, compare exact strings, and append evidence.</h1>
+<p>def run(endpoint, model, cases_path, evidence_path):<br />
+    endpoint = validate_endpoint(endpoint)<br />
+    model = validate_model(model)<br />
+    cases_path = confined_path(cases_path)<br />
+    evidence_path = confined_path(evidence_path)<br />
+    cases = json.loads(cases_path.read_text(encoding='utf-8'))<br />
+    if not isinstance(cases, list) or not cases:<br />
+        raise ValueError('cases must be a non-empty JSON array')</p>
+<pre><code>model_preflight(endpoint, model)
+run_id = str(uuid.uuid4())
+passed = 0
+
+for case in cases:
+    if not isinstance(case, dict):
+        raise ValueError('each case must be an object')
+    case_id = case.get('id')
+    prompt = case.get('prompt')
+    expected = case.get('expected_exact')
+    if not all(isinstance(item, str) for item in (case_id, prompt, expected)):
+        raise ValueError('case id, prompt, and expected_exact must be strings')
+
+    payload = {
+        'model': model,
+        'messages': [{'role': 'user', 'content': prompt}],
+        'temperature': 0
+    }
+    started = time.perf_counter_ns()
+    response = request_json(endpoint + '/chat/completions', method='POST', payload=payload)
+    latency_ms = (time.perf_counter_ns() - started) / 1_000_000
+    actual = response['choices'][0]['message']['content']
+    if not isinstance(actual, str):
+        raise ValueError('assistant content is not a string')
+    exact_match = actual == expected
+    passed += int(exact_match)
+    usage = response.get('usage')
+    record = {
+        'schema_version': 1,
+        'run_id': run_id,
+        'recorded_at': dt.datetime.now(dt.timezone.utc).isoformat(),
+        'case_id': case_id,
+        'model': model,
+        'latency_ms': round(latency_ms, 3),
+        'exact_match': exact_match,
+        'expected_exact': expected,
+        'actual': actual,
+        'prompt_tokens': nullable_count(usage, 'prompt_tokens'),
+        'completion_tokens': nullable_count(usage, 'completion_tokens'),
+        'total_tokens': nullable_count(usage, 'total_tokens')
+    }
+    append_record(evidence_path, record)
+
+print(json.dumps({'run_id': run_id, 'cases': len(cases), 'exact_matches': passed}))
+return 0 if passed == len(cases) else 2
+</code></pre>
+<p>def main():<br />
+    parser = argparse.ArgumentParser()<br />
+    parser.add_argument('--endpoint', required=True)<br />
+    parser.add_argument('--model', required=True)<br />
+    parser.add_argument('--cases', default=str(ROOT / 'cases.json'))<br />
+    parser.add_argument('--evidence', default=str(ROOT / 'evidence' / 'results.jsonl'))<br />
+    args = parser.parse_args()<br />
+    return run(args.endpoint, args.model, args.cases, args.evidence)</p>
+<p>if <strong>name</strong> == '<strong>main</strong>':<br />
+    raise SystemExit(main())<br />
+PY</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> A session id lets you resume the same AI conversation later, like continuing a chat instead of starting over.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>3</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 3</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Perform the loopback-only models preflight manually</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>Set ENDPOINT to the local API base and MODEL to an exact identifier returned by that API. Use http://127.0.0.1:PORT/v1 for IPv4. The IPv6 loopback literal must be bracketed, as in http://[::1]:8000/v1. This manual inventory view occurs before the timed runner and helps catch a wrong port or model name.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> An IP address is how devices find each other on a network. The mask tells which part is the ‘street’ and which part is the ‘house number.’</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class101<br />
+ENDPOINT='http://127.0.0.1:8000/v1'; MODEL='replace-with-an-exact-model-id'; export ENDPOINT MODEL<br />
+python3 -c "import json,os,sys; sys.path.insert(0,'/opt/lab-classroom/class101'); import eval_runner as r; e=r.validate_endpoint(os.environ['ENDPOINT']); data=r.request_json(e+'/models'); print(json.dumps(data,indent=2))"<br />
+python3 -c "import os,sys; sys.path.insert(0,'/opt/lab-classroom/class101'); import eval_runner as r; r.model_preflight(r.validate_endpoint(os.environ['ENDPOINT']),r.validate_model(os.environ['MODEL'])); print('model preflight passed')"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>step</h4><p>4</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: 4</div>
+ 
+</div></div><div class="cr-lab-path"><h4>title</h4><p>Run the timed evaluation</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Run the timed evaluation</div>
+ 
+</div></div><div class="cr-lab-path"><h4>explanation</h4><p>Only execute this after replacing the example model value with an exact inventory identifier. The built-in preflight runs again before timing. Exit status 0 means every case matched exactly; exit status 2 means the run completed but at least one exact comparison failed.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Only execute this after replacing the example model value with an exact inventory identifier.</div>
+ 
+</div></div><div class="cr-lab-path"><h4>commands</h4><p>cd /opt/lab-classroom/class101<br />
+python3 eval_runner.py --endpoint "$ENDPOINT" --model "$MODEL" --cases /opt/lab-classroom/class101/cases.json --evidence /opt/lab-classroom/class101/evidence/results.jsonl<br />
+python3 -c "import json,pathlib; p=pathlib.Path('/opt/lab-classroom/class101/evidence/results.jsonl'); [print(json.dumps(json.loads(line),indent=2,ensure_ascii=False)) for line in p.read_text(encoding='utf-8').splitlines()]"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: cd /opt/lab-classroom/class101
+python3 eval_runner.py --endpoint &quot;$ENDPOINT&quot; --model &quot;$MODEL&quot; --cases /opt/lab-classroom/class101/cases.json --evidence /opt/…</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Expected results</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>The manual preflight prints a models inventory and reports model preflight passed only when the configured identifier is present exactly.</li>
+<li>The runner refuses non-loopback hosts, unbracketed IPv6 URL syntax, redirects, sentinel model identifiers, and paths outside the class workspace.</li>
+<li>Each completed case adds one JSON object to /opt/lab-classroom/class101/evidence/results.jsonl.</li>
+<li>The exact_match field reflects character-for-character equality, including leading and trailing whitespace.</li>
+<li>Token fields contain non-negative integers when supplied by the API and JSON null when the corresponding count is absent or invalid.</li>
+<li>Repeated runs preserve existing evidence lines and append new records with a new run_id.</li>
+<li>Observed latency values are local measurements for the current setup and are not presented as universal or comparative benchmark claims.</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Verification</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><ul>
+<li>[ ] python3 -m py_compile /opt/lab-classroom/class101/eval_runner.py</li>
+<li>[ ] cd /opt/lab-classroom/class101 &amp;&amp; cat &gt; verify_runner.py &lt;&lt;'PY'<br />
+import http.server<br />
+import json<br />
+import pathlib<br />
+import subprocess<br />
+import threading</li>
+</ul><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: - [ ] python3 -m py_compile /opt/lab-classroom/class101/eval_runner.py
+- [ ] cd /opt/lab-classroom/class101 &amp;&amp; cat &gt; verify_runner.py &lt;&lt;&#x27;PY&#x27;
+import http.serv…</div>
+ 
+</div></div><div class="cr-prose-block"><p>ROOT = pathlib.Path('/opt/lab-classroom/class101')<br />
+cases = ROOT / 'verification-cases.json'<br />
+evidence = ROOT / 'evidence' / 'verification-results.jsonl'<br />
+cases.write_text(json.dumps([<br />
+    {'id':'space','prompt':'space','expected_exact':' alpha '},<br />
+    {'id':'intentional-mismatch','prompt':'other','expected_exact':'BETA'}<br />
+]), encoding='utf-8')<br />
+if evidence.exists() or evidence.is_symlink():<br />
+    evidence.unlink()</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: ROOT = pathlib.Path(&#x27;/opt/lab-classroom/class101&#x27;)
+cases = ROOT / &#x27;verification-cases.json&#x27;
+evidence = ROOT / &#x27;evidence&#x27; / &#x27;verification-results.jsonl&#x27;
+cases…</div>
+ 
+</div></div><div class="cr-prose-block"><p>class Handler(http.server.BaseHTTPRequestHandler):<br />
+    def log_message(self, format, *args):<br />
+        pass<br />
+    def do_GET(self):<br />
+        if self.path == '/v1/models':<br />
+            body = json.dumps({'data':[{'id':'demo-model'}]}).encode()<br />
+            self.send_response(200)<br />
+            self.send_header('Content-Type','application/json')<br />
+            self.send_header('Content-Length',str(len(body)))<br />
+            self.end_headers()<br />
+            self.wfile.write(body)<br />
+            return<br />
+        self.send_error(404)<br />
+    def do_POST(self):<br />
+        length = int(self.headers.get('Content-Length','0'))<br />
+        request = json.loads(self.rfile.read(length))<br />
+        prompt = request['messages'][0]['content']<br />
+        actual = ' alpha ' if prompt == 'space' else 'beta'<br />
+        response = {'choices':[{'message':{'content':actual}}]}<br />
+        if prompt == 'space':<br />
+            response['usage'] = {'prompt_tokens':3,'completion_tokens':1,'total_tokens':4}<br />
+        body = json.dumps(response).encode()<br />
+        self.send_response(200)<br />
+        self.send_header('Content-Type','application/json')<br />
+        self.send_header('Content-Length',str(len(body)))<br />
+        self.end_headers()<br />
+        self.wfile.write(body)</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> The request app is the friendly front desk. Family uses it instead of the admin tools.</div>
+ 
+</div></div><div class="cr-prose-block"><p>server = http.server.ThreadingHTTPServer(('127.0.0.1',0), Handler)<br />
+thread = threading.Thread(target=server.serve_forever, daemon=True)<br />
+thread.start()<br />
+endpoint = f'http://127.0.0.1:{server.server_port}/v1'<br />
+command = ['python3',str(ROOT/'eval_runner.py'),'--endpoint',endpoint,'--model','demo-model','--cases',str(cases),'--evidence',str(evidence)]<br />
+first = subprocess.run(command, capture_output=True, text=True)<br />
+assert first.returncode == 2, (first.stdout, first.stderr)<br />
+first_bytes = evidence.read_bytes()<br />
+first_records = [json.loads(line) for line in evidence.read_text(encoding='utf-8').splitlines()]<br />
+assert [item['exact_match'] for item in first_records] == [True, False]<br />
+assert first_records[0]['actual'] == ' alpha '<br />
+assert first_records[0]['expected_exact'] == ' alpha '<br />
+assert first_records[1]['prompt_tokens'] is None<br />
+assert first_records[1]['completion_tokens'] is None<br />
+assert first_records[1]['total_tokens'] is None<br />
+second = subprocess.run(command, capture_output=True, text=True)<br />
+assert second.returncode == 2, (second.stdout, second.stderr)<br />
+second_bytes = evidence.read_bytes()<br />
+assert second_bytes.startswith(first_bytes)<br />
+second_records = [json.loads(line) for line in evidence.read_text(encoding='utf-8').splitlines()]<br />
+assert len(second_records) == 4<br />
+assert second_records[0:2] == first_records<br />
+assert second_records[0]['run_id'] != second_records[2]['run_id']<br />
+server.shutdown()<br />
+server.server_close()<br />
+print('runner exact-match, nullable-token, and append-preservation checks passed')<br />
+PY<br />
+python3 verify_runner.py<br />
+- [ ] cd /opt/lab-classroom/class101 &amp;&amp; if python3 eval_runner.py --endpoint http://example.com:8000/v1 --model demo-model --cases /opt/lab-classroom/class101/cases.json --evidence /opt/lab-classroom/class101/evidence/nonloop.jsonl &gt;/dev/null 2&gt;&1; then echo 'non-loopback URL was incorrectly accepted' &gt;&2; exit 1; else test ! -e /opt/lab-classroom/class101/evidence/nonloop.jsonl; fi<br />
+- [ ] cd /opt/lab-classroom/class101 &amp;&amp; if python3 eval_runner.py --endpoint http://127.0.0.1:9/v1 --model MODEL_ID_HERE --cases /opt/lab-classroom/class101/cases.json --evidence /opt/lab-classroom/class101/evidence/sentinel.jsonl &gt;/dev/null 2&gt;&1; then echo 'sentinel model was incorrectly accepted' &gt;&2; exit 1; else test ! -e /opt/lab-classroom/class101/evidence/sentinel.jsonl; fi<br />
+- [ ] cd /opt/lab-classroom/class101 &amp;&amp; cat &gt; verify_redirect.py &lt;&lt;'PY'<br />
+import http.server<br />
+import pathlib<br />
+import subprocess<br />
+import threading</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-prose-block"><p>root = pathlib.Path('/opt/lab-classroom/class101')<br />
+evidence = root / 'evidence' / 'redirect.jsonl'<br />
+if evidence.exists() or evidence.is_symlink():<br />
+    evidence.unlink()<br />
+class Handler(http.server.BaseHTTPRequestHandler):<br />
+    def log_message(self, format, *args):<br />
+        pass<br />
+    def do_GET(self):<br />
+        self.send_response(302)<br />
+        self.send_header('Location','http://example.com/v1/models')<br />
+        self.end_headers()<br />
+server = http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)<br />
+threading.Thread(target=server.serve_forever,daemon=True).start()<br />
+endpoint = f'http://127.0.0.1:{server.server_port}/v1'<br />
+result = subprocess.run(['python3',str(root/'eval_runner.py'),'--endpoint',endpoint,'--model','demo-model','--cases',str(root/'cases.json'),'--evidence',str(evidence)],capture_output=True,text=True)<br />
+server.shutdown()<br />
+server.server_close()<br />
+assert result.returncode != 0<br />
+assert not evidence.exists()<br />
+print('redirect refusal check passed')<br />
+PY<br />
+python3 verify_redirect.py<br />
+- [ ] python3 -c "import json,pathlib; p=pathlib.Path('/opt/lab-classroom/class101/evidence/verification-results.jsonl'); rows=[json.loads(x) for x in p.read_text(encoding='utf-8').splitlines()]; assert len(rows)==4; assert [r['exact_match'] for r in rows]==[True,False,True,False]; assert rows[0]['actual']==' alpha '; assert rows[1]['total_tokens'] is None; print('evidence schema checks passed')"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box cr-box-break"><div class="cr-box-head"><span class="cr-chip cr-chip-break">Break / fix</span><h3>Break/fix</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  <button type="button" class="cr-btn" data-cr="more" aria-expanded="false">More detail</button>
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ <div class="cr-panel more" hidden><strong>More detail:</strong> Change only one thing at a time so you know what caused the failure.</div>
+</div><div class="cr-prose-block"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The endpoint is rejected even though it uses localhost.</td>
+<td>The runner accepts only literal 127.0.0.1 or ::1 and intentionally rejects hostnames because name resolution can change the destination.</td>
+<td>Use http://127.0.0.1:PORT/v1 or the bracketed IPv6 form http://[::1]:PORT/v1.</td>
+</tr>
+<tr>
+<td>The IPv6 endpoint fails to parse or reports a missing port.</td>
+<td>The ::1 literal was not enclosed in brackets.</td>
+<td>Use a URL such as http://[::1]:8000/v1. Brackets distinguish the IPv6 address colons from the port separator.</td>
+</tr>
+<tr>
+<td>The preflight says that the model is not present.</td>
+<td>The configured model string does not exactly match an id in the /v1/models response, or the model has not been loaded.</td>
+<td>Inspect the manual inventory output, load the intended model if necessary, and copy its id exactly without added whitespace.</td>
+</tr>
+<tr>
+<td>The runner rejects the model before connecting.</td>
+<td>The value is empty, padded with whitespace, or is a forbidden placeholder such as MODEL_ID_HERE or replace-me.</td>
+<td>Replace the placeholder with an exact model identifier returned by the local models inventory.</td>
+</tr>
+<tr>
+<td>A visually correct answer has exact_match set to false.</td>
+<td>The strings differ in capitalization, punctuation, leading whitespace, trailing whitespace, or newlines.</td>
+<td>Inspect expected_exact and actual with a representation that exposes whitespace. Keep the exact comparison for deterministic tests rather than trimming the data.</td>
+</tr>
+<tr>
+<td>Token fields are null.</td>
+<td>The server omitted usage information or supplied a value that was not a non-negative integer.</td>
+<td>Treat null as unavailable evidence. Enable usage reporting in the local API if supported; do not replace missing counts with zero.</td>
+</tr>
+<tr>
+<td>The request fails with an HTTP redirect error.</td>
+<td>The local service returned a redirect, possibly because the base path or proxy configuration is wrong.</td>
+<td>Correct the local service so /v1/models and /v1/chat/completions respond directly. Do not enable redirect following because it could send prompts outside loopback.</td>
+</tr>
+<tr>
+<td>The runner reports that the response exceeds the limit.</td>
+<td>The service returned more than one mebibyte, an incorrect Content-Length, or an unexpected non-API document.</td>
+<td>Check the selected port and local API logs. Reduce the response at the service rather than removing the safety cap for this lesson.</td>
+</tr>
+<tr>
+<td>Evidence writing fails with a symbolic-link or path error.</td>
+<td>The evidence path is a symlink or resolves outside the class workspace.</td>
+<td>Remove the unexpected link during rollback, recreate the evidence directory under /opt/lab-classroom/class101/, and rerun the verification.</td>
+</tr>
+</tbody>
+</table><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> You break one thing on purpose so you learn how it fails. Then you put it back. This builds real troubleshooting skill.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Security</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>controls</h4><p>The network allowlist accepts only literal 127.0.0.1 and ::1 addresses.<br />
+IPv6 loopback must use bracketed URL syntax, such as http://[::1]:8000/v1.<br />
+HTTP redirects are refused. This is required because a normal urllib opener can follow a response from localhost to a remote URL and disclose prompts.<br />
+Responses are capped at one mebibyte using both Content-Length inspection and bounded reading.<br />
+URL credentials, query strings, fragments, and unexpected base paths are rejected.<br />
+Filesystem inputs and outputs must resolve beneath /opt/lab-classroom/class101/.<br />
+Evidence is opened in append mode with no-follow behavior when the operating system supports it.<br />
+Evidence files are created with owner-only permissions by the runner.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>limitations</h4><p>Loopback restriction does not authenticate the process listening on the selected port. A malicious or compromised local process can read prompts and fabricate responses.<br />
+Redirect refusal prevents HTTP redirect exfiltration but does not validate the behavior or implementation of the loopback service itself.<br />
+The response cap limits memory exposure; it does not prove that returned JSON is truthful.<br />
+Prompts and model outputs may contain sensitive information and remain in the evidence file until rollback.<br />
+The runner uses plain HTTP because traffic is confined to loopback; it does not provide application-level authentication.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Loopback talks only to this computer. Ping 127.0.0.1 to check the local IP stack.</div>
+ 
+</div></div></div><div class="cr-box"><div class="cr-box-head"><span class="cr-chip cr-chip-learn">Learn</span><h3>Rollback</h3></div><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Read this block, then try the next action. If you feel stuck, tap What this means.</div>
+ 
+</div><div class="cr-prose-block"><h4>goal</h4><p>Remove the complete class workspace, including unexpected regular files, nested directories, bytecode caches, evidence subdirectories, and symbolic links.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: Remove the complete class workspace, including unexpected regular files, nested directories, bytecode caches, evidence subdirectories, and symbolic links.</div>
+ 
+</div></div><div class="cr-prose-block"><h4>command</h4><p>python3 -c "import os,pathlib,shutil; p=pathlib.Path('/opt/lab-classroom/class101'); (p.unlink() if p.is_symlink() or p.is_file() else shutil.rmtree(p)) if os.path.lexists(p) else None; assert not os.path.lexists(p), 'workspace still exists'"</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: python3 -c &quot;import os,pathlib,shutil; p=pathlib.Path(&#x27;/opt/lab-classroom/class101&#x27;); (p.unlink() if p.is_symlink() or p.is_file() else shutil.rmtree(p)) if o…</div>
+ 
+</div></div><div class="cr-prose-block"><h4>verification</h4><p>test ! -e /opt/lab-classroom/class101 &amp;&amp; test ! -L /opt/lab-classroom/class101</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: test !</div>
+ 
+</div></div><div class="cr-prose-block"><h4>notes</h4><p>This rollback does not rely on empty-directory removal. Recursive traversal handles unexpected files and subdirectories, while symbolic links are unlinked rather than followed. Success is claimed only after an assertion confirms that the workspace path no longer exists in any form.</p><div class="cr-help">
+ <div class="cr-actions">
+  <button type="button" class="cr-btn mean" data-cr="mean" aria-expanded="false">What this means</button>
+  
+ </div>
+ <div class="cr-panel mean" hidden><strong>In plain words:</strong> Big idea: This rollback does not rely on empty-directory removal.</div>
+ 
+</div></div></div>
+ <div class="cr-pager"><a href="lesson.html">← Lesson</a><a href="homework.html">Homework →</a></div>
+</div>
+
+<footer class="sitefoot">
+ <div class="wrap">
+ <span>Otaconskeep Classroom · Homelab Academy</span>
+ <span><a href="https://github.com/Otaconskeep/Classroom">GitHub</a> · <a href="/classroom/pack/">Source pack</a></span>
+ </div>
+</footer>
+<script src="/classroom/classroom.js?v=20260922b"></script>
+</body></html>
